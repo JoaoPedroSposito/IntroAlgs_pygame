@@ -20,47 +20,42 @@ class Dialogo:
     """
 
     def __init__(self):
-        self.dialogos = carregar_json(CAMINHO_DIALOGOS)
+        self.dialogos = carregar_json(CAMINHO_DIALOGOS) 
         self.anterior = None
         self.assunto = ""
-        self.ordem = []
+        self.ordem = []  # ordem de fala dos papeis
         self.falas = {}
-        self.participantes = {}
+        self.participantes = {}   # participante que representa o papel
         self.usadas = {}
-        self.indice = 0
+        self.indice = 0     # posição na ordem de fala
         self.espera = 0
 
     def sortear_espera(self):
         """Sorteia quanto tempo falta para a próxima fala, conforme quem vai falar."""
         papel = self.ordem[self.indice]
         if self.participantes[papel].eh_ia:
-            return random.uniform(ATRASO_IA[0], ATRASO_IA[1])
+            return random.uniform(ATRASO_IA[0], ATRASO_IA[1])  # uniform sorteia 
         return random.uniform(ATRASO_HUMANO[0], ATRASO_HUMANO[1])
 
     def iniciar(self, participantes):
         """
-        Começa um diálogo novo. Deve ser chamada depois de preparar_rodada.
+        Começa um diálogo novo.
 
         Parâmetros:
             participantes (list): os 4 Participante, um deles já marcado como IA
-
-        Informações relevantes:
-            A IA recebe o papel A ou B (sorteado); os outros 3 papéis vão
-            para os humanos em ordem aleatória
-            O papel de IA usa a versão "ia" das falas; os demais, a "humano"
         """
-        # escolhe um diálogo diferente do anterior (se houver mais de um)
-        opcoes = [d for d in self.dialogos if d is not self.anterior]
+        # escolhe um diálogo diferente do anterior
+        opcoes = [dialogo for dialogo in self.dialogos if dialogo is not self.anterior]
         if len(opcoes) == 0:
             opcoes = self.dialogos
-        escolhido = random.choice(opcoes)
+        escolhido = random.choice(opcoes)  
         self.anterior = escolhido
 
         self.assunto = escolhido["assunto"]
         self.ordem = escolhido["ordem"]
 
-        ia = [p for p in participantes if p.eh_ia][0]
-        humanos = [p for p in participantes if not p.eh_ia]
+        ia = [participante for participante in participantes if participante.eh_ia][0]
+        humanos = [participante for participante in participantes if not participante.eh_ia]
         random.shuffle(humanos)
         papel_ia = random.choice(["A", "B"])
 
@@ -82,26 +77,22 @@ class Dialogo:
 
     def atualizar(self, tempo_decorrido):
         """
-        Faz o tempo passar. Chamada uma vez por frame.
+        Faz o tempo passar.
 
         Parâmetros:
             tempo_decorrido (float): segundos desde o frame anterior (dt)
-
-        Retorno:
-            tuple ou None: (participante, texto) no frame em que alguém fala,
-            senão None
         """
         if self.indice >= len(self.ordem):
-            return None                                   # o diálogo acabou
+            return None                       # o diálogo acabou
         self.espera -= tempo_decorrido
         if self.espera > 0:
-            return None                                   # ainda não é hora
+            return None                                   
 
-        papel = self.ordem[self.indice]
-        texto = self.falas[papel][self.usadas[papel]]
+        papel = self.ordem[self.indice]              
+        texto = self.falas[papel][self.usadas[papel]]   # quantas falas foram ditas, de daquele papel, e pega a próxima
         participante = self.participantes[papel]
         self.usadas[papel] += 1
         self.indice += 1
         if self.indice < len(self.ordem):
-            self.espera = self.sortear_espera()
+            self.espera = self.sortear_espera()    # se ainda tiver fala soeteia o tempo
         return participante, texto
