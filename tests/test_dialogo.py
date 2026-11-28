@@ -18,10 +18,10 @@ def test_ia_fica_no_papel_a_ou_b():
     assert dialogo.participantes["A"] is ia or dialogo.participantes["B"] is ia
 
 def test_todas_as_falas_saem_na_ordem():
-    """Com tempo de sobra, saem 12 falas, uma por chamada, e depois None."""
+    """Com tempo de sobra, saem todas as falas, uma por chamada, e depois None."""
     participantes, dialogo = criar_rodada()
     falas = []
-    for i in range(12):
+    for i in range(len(dialogo.ordem)):
         resultado = dialogo.atualizar(100)
         assert resultado is not None
         falas.append(resultado)

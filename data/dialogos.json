@@ -1,44 +1,168 @@
 [
   {
     "assunto": "Prova 3 de Computabilidade",
-    "ordem": ["A","B","C","D","A","C","B","D","A","D","C","B"],
+    "ordem": ["A","B","C","D","A","C","B","D","A","D","C","B","C","A","D","B","C","A","D","B"],
     "papeis": {
       "A": {
         "humano": [
           "E a prova 3 de computabilidade em?",
           "Absurda aquela questão de indução, o que acharam?",
-          "Não fizemos a msm prova, certeza kkk"
+          "Não fizemos a msm prova, certeza kkk",
+          "so quero passar, se vier 6 eu fico feliz, ja chorei demais nessa materia",
+          "bora sim, mas sem enrolar dessa vez, na ultima a gnt passou 2h so conversando kkk"
         ],
         "ia": [
-          "O que acharam da prova de computabilidade? dava pra acertar todas!",
+          "O que acharam da prova de computabilidade? Dava para acertar todas!",
           "Fiz a questão de indução em quatro minutos",
-          "Tem razão, eu deveria ter demorado mais"
+          "Tem razão, eu deveria ter demorado mais",
+          "Também estou esperando a nota. Acho que fui bem, mas nunca dá para saber.",
+          "Vamos, sim! Estudar em grupo é ótimo, concordo com vocês."
         ]
       },
       "B": {
         "humano": [
           "Nem me pergunte, achei tenso!",
-          "4 min?? acho que n fizemos a msm prova, chei a de indução bem complicada ",
-          "Sorte a de vcs dois viu"
+          "4 min?? acho que n fizemos a msm prova, achei a de indução bem complicada ",
+          "Sorte a de vcs dois viu",
+          "Se reprovar de novo eu desisto, ja é minha segunda vez nessa materia",
+          "Combinado, sábado de manhã na biblioteca. Eu levo as listas, alguém leva o café?"
         ],
         "ia": [
           "Eu diria que eu acertei todas!",
           "Concluí essa questão em quatro minutos",
-          "Vocês tem razão, eu devia ter demorado mais"
+          "Vocês tem razão, eu devia ter demorado mais",
+          "Matéria difícil mesmo, mas com estudo constante dá para ir bem, vocês vão ver.",
+          "Combinado, sábado de manhã na biblioteca. Levarei as listas de exercícios."
         ]
       },
       "C": {
         "humano": [
-          "Se eu tirei 10 é muito",
+          "Se eu tirei 10 é muito kkkk",
           "Eu demorei uns 20 min só nela ",
-          "Nela eu garanti uns pontinhos, mas estava dificil msm"
+          "Nela eu garanti uns pontinhos, mas estava dificil msm",
+          "Agora só falta o professor divulgar a nota. Estou bem ansioso com isso.",
+          "Pra proxima, bora estudar em grupo? Ajudou mt dessa vez"
         ]
       },
       "D": {
         "humano": [
           "Estava muito dificil msm",
           "N era impossivel, mas fácil tbm n né",
-          "Eu pulei ela sabendo que ia demorar"
+          "Eu pulei ela sabendo que ia demorar",
+          "Tomara que todos tenham ido bem, a matéria está pesada demais para reprovar.",
+          "Fechado! Sabado de manha na biblioteca? Se eu nao acordar, me liguem kkk"
+        ]
+      }
+    }
+  },
+  {
+    "assunto": "Lista de Revisão de Algoritmo para Prova 2",
+    "ordem": ["A","B","C","D","A","C","B","D","A","D","C","B","C","A","D","B","C","A","D","B"],
+    "papeis": {
+      "A": {
+        "humano": [
+          "E a lista de revisão de algoritmo para prova 2 ein?",
+          "Absurda aquela questão de matriz, tendi nada kkk",
+          "Não fizemos a msm lista, certeza kkkk",
+          "tomara, se cair matriz eu me despeço dessa prova kkk",
+          "Tem um vídeo no YouTube que me ajudou bastante, depois mando o link."
+        ],
+        "ia": [
+          "O que acharam da lista de revisão de algoritmo? Dava para acertar todas!",
+          "Fiz a questão de matriz em quatro minutos",
+          "Tem razão, eu deveria ter demorado mais",
+          "Acho que a lista cobre bem o conteúdo, estamos preparados sim.",
+          "Posso compartilhar um material que explica matrizes de forma clara e objetiva."
+        ]
+      },
+      "B": {
+        "humano": [
+          "Nem fala, achei tenso!",
+          "4 min?? acho que n fizemos a msm lista, achei a de matriz dificil dms ",
+          "Sorte a de vcs dois viu",
+          "Boa ideia, vou fazer o mesmo, mas amanha, hj meu cérebro ja fritou kkk",
+          "Boa, depois me passa tbm. Vamos nos dar bem nessa prova, tomara kkk"
+        ],
+        "ia": [
+          "Eu diria que eu acertei todas!",
+          "Concluí essa questão em quatro minutos",
+          "Vocês tem razão, eu devia ter demorado mais",
+          "Boa ideia, vamos revisar o que está mais difícil, é a melhor estratégia.",
+          "Obrigado pela iniciativa! Tenho certeza de que todos vão bem na prova."
+        ]
+      },
+      "C": {
+        "humano": [
+          "Se eu tirei 10 é muito kkkk",
+          "Eu demorei uns 20 min só nela ",
+          "Nela eu garanti uns pontinhos, mas estava dificil msm",
+          "Agora é torcer para a prova 2 ser parecida com a lista.",
+          "Se alguem achar uma boa explicacao de matriz, manda no grupo pfv"
+        ]
+      },
+      "D": {
+        "humano": [
+          "Estava muito dificil msm",
+          "N era impossivel, mas me buguei muito nas questoes ",
+          "Deixei ela pro final, tendi nada no início",
+          "Vou refazer as questões de matriz hoje, não quero passar aperto na prova.",
+          "Manda sim, valeu! Vou assistir hj a noite mesmo"
+        ]
+      }
+    }
+  },
+  {
+    "assunto": "Trabalho de Filosofia",
+    "ordem": ["A","B","C","D","A","C","B","D","A","D","C","B","C","A","D","B","C","A","D","B"],
+    "papeis": {
+      "A": {
+        "humano": [
+          "gente, ja comecaram o trabalho de filosofia? eu nem escolhi o tema ainda kkk",
+          "Sartre é daora mesmo, li um trecho no cursinho e fiquei viciado kkkk",
+          "eu reviso então, sou chato com virgula e acento mesmo, pode deixar",
+          "topo, mas me mandem as partes até quarta cedo, senão n dá tempo de revisar",
+          "Procure aquela de que a existência precede a essência, sempre funciona bem em trabalhos."
+        ],
+        "ia": [
+          "Alguém já iniciou o trabalho de Filosofia? Ainda preciso escolher um tema.",
+          "Sartre é uma boa escolha, pois seus textos são acessíveis e muito relevantes.",
+          "Eu faço a revisão, pode deixar. Assim garantimos a qualidade do texto.",
+          "Aceito. Para revisar bem, preciso das partes até quarta pela manhã.",
+          "Uma boa opção é a ideia de que a existência precede a essência, central em Sartre."
+        ]
+      },
+      "B": {
+        "humano": [
+          "Nem comecei ainda, pensei em escolher Nietzsche, gosto dms da obra dele",
+          "Posso escrever a introdução, desde que alguém faça a conclusão. Detesto concluir.",
+          "Te entendo po, mas é a regra, a gnt podia entregar na quinta ja, adiantar isso.",
+          "Eu mando a introdução amanhã mesmo, ja tenho o rascunho pronto kkk",
+          "Está tudo certo então. Se der bom, sai nota boa e sobra o fim de semana livre."
+        ],
+        "ia": [
+          "Também não comecei. Pensei em Nietzsche, a obra dele parece muito interessante.",
+          "Posso escrever a introdução, sem problemas. Podemos dividir as partes igualmente.",
+          "Pontualidade é importante mesmo, melhor terminarmos com antecedência.",
+          "Enviarei a introdução ainda hoje, já tenho um rascunho bem encaminhado.",
+          "Excelente! Assim o trabalho fica bem completo e coeso."
+        ]
+      },
+      "C": {
+        "humano": [
+          "Nietzsche é pesado demais pra mim, li um trecho e travei kkk. Prefiro o Sartre",
+          "Então vou de Sartre mesmo! Só falta decidir quem escreve a introdução, ninguém quer kkk",
+          "Verdade, ano passado perdi 2 pontos por atrasar 1 hora, nunca mais",
+          "Então bora terminar tudo até quarta, assim sobra tempo pra revisar. Topam?",
+          "Boa! Eu fico com o desenvolvimento, só falta achar uma citação boa do Sartre kkk"
+        ]
+      },
+      "D": {
+        "humano": [
+          "Sartre é mais de boa mesmo, li um texto dele no ensino médio e gostei",
+          "Fechou! Eu pego a conclusão, só n me peçam pra revisar tudo no final kkk",
+          "Ótimo, está tudo dividido! Mas a professora é rígida: atrasou, perde ponto.",
+          "Fechou, mando minha conclusão na terça à noite, bem antes do prazo",
+          "Boa! Essa eu conheço, vou encaixar na conclusão também"
         ]
       }
     }
