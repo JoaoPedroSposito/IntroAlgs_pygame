@@ -6,7 +6,6 @@ from src.config import (
     ALTURA_TELA,
     FPS,
     TITULO_JOGO,
-    RAIO_LUPA,
     LADO_PARTICIPANTE,
     BARRA_MAXIMO,
     AUMENTO_ESCANEAMENTO,
@@ -19,7 +18,6 @@ from src.config import (
     TAMANHO_FONTE_TITULO,
     TAMANHO_FONTE_NOME,
     CINZA,
-    PRETO,
     BRANCO,
     AZUL_NOTURNO,
     DURACAO_BALAO,
@@ -34,6 +32,14 @@ from src.config import (
     ESPACO_LINHA,
     INDENTACAO_PISTA,
     MARGEM_ESQUERDA,
+    COR_BALAO,
+    COR_BORDA_BALAO,
+    COR_TEXTO_BALAO,
+    ESPESSURA_BORDA_BALAO,
+    RAIO_CANTO_BALAO,
+    MARGEM_X_BALAO,
+    MARGEM_Y_BALAO,
+    DISTANCIA_BALAO,
     CAMINHO_SPRITES,
 )
 from src.participante import Participante
@@ -234,20 +240,22 @@ def executar_jogo():
             for participante in participantes:
                 if participante.tempo_balao > 0:
                     participante.tempo_balao -= tempo_decorrido
-                    linhas = quebrar_texto(participante.mensagem_atual, fonte_pista, LARGURA_BALAO - 16)
-                    altura = len(linhas) * ESPACO_LINHA + 12
+                    linhas = quebrar_texto(participante.mensagem_atual, fonte_pista, LARGURA_BALAO - 2 * MARGEM_X_BALAO)
+                    altura = len(linhas) * ESPACO_LINHA + 2 * MARGEM_Y_BALAO
                     if participante.rect.centerx < LARGURA_TELA // 2:
-                        balao_x = participante.rect.right + 10                    # coluna da esquerda: abre para a direita
+                        balao_x = participante.rect.right + DISTANCIA_BALAO                    # coluna da esquerda: abre para a direita
                     else:
-                        balao_x = participante.rect.left - 10 - LARGURA_BALAO     # coluna da direita: abre para a esquerda
+                        balao_x = participante.rect.left - DISTANCIA_BALAO - LARGURA_BALAO     # coluna da direita: abre para a esquerda
 
                     balao = pygame.Rect(balao_x, participante.rect.top, LARGURA_BALAO, altura)
-                    pygame.draw.rect(tela, BRANCO, balao)
-                    y = balao.top + 6
+                    pygame.draw.rect(tela, COR_BALAO, balao, border_radius=RAIO_CANTO_BALAO)
+                    pygame.draw.rect(tela, COR_BORDA_BALAO, balao, ESPESSURA_BORDA_BALAO, border_radius=RAIO_CANTO_BALAO)
+
+                    distancia_topo_balao = balao.top + MARGEM_Y_BALAO
                     for linha in linhas:
-                        surface = fonte_pista.render(linha, True, PRETO)
-                        tela.blit(surface, (balao.left + 8, y))
-                        y += ESPACO_LINHA
+                        surface = fonte_pista.render(linha, True, COR_TEXTO_BALAO)
+                        tela.blit(surface, (balao.left + MARGEM_X_BALAO, distancia_topo_balao))
+                        distancia_topo_balao += ESPACO_LINHA
 
             #Lupa
              # desenhada por último para ficar por cima de tudo

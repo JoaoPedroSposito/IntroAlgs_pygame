@@ -11,7 +11,6 @@ TAMANHO_FONTE_TITULO = 48
 TAMANHO_FONTE_NOME = 30
 
 # objetos
-RAIO_LUPA = 25
 TEMPO_ESCANEAMENTO = 1.5
 LADO_PARTICIPANTE = 100
 
@@ -62,8 +61,15 @@ PISTAS_HUMANO = [
     "Pausou no meio antes de concluir."
 ]
 
-# personagens
-# (Pessoa 4) lista NOMES_AVATARES e tamanho dos avatares 
+# balão de fala
+COR_BALAO = (255, 255, 255)
+COR_BORDA_BALAO = (212, 212, 212)    
+COR_TEXTO_BALAO = (0, 0, 0)
+ESPESSURA_BORDA_BALAO = 2
+RAIO_CANTO_BALAO = 10                  
+MARGEM_X_BALAO = 8                     
+MARGEM_Y_BALAO = 6                     
+DISTANCIA_BALAO = 5                  
 
 # cores
 BRANCO = (255, 255, 255)
