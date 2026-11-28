@@ -38,6 +38,9 @@ def executar_jogo():
         3) desenha tudo do zero e mostra na tela
     """
     pygame.init()
+    pygame.mixer.music.load("assets/sons/New_Order_Elegia_2015_remaster.mp3")
+    pygame.mixer.music.set_volume(1)
+    pygame.mixer.music.play(-1)
     tela = pygame.display.set_mode((LARGURA_TELA,ALTURA_TELA))
     pygame.display.set_caption(TITULO_JOGO)
     fundo_menu = pygame.image.load("assets/imagens/menu.png").convert()
