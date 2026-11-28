@@ -13,3 +13,4 @@ def escolher_reflexao(tipo, assunto=None):
         else:
             frases = frases["geral"]
     return random.choice(frases)
+

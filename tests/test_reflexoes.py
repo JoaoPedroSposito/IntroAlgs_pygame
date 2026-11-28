@@ -2,7 +2,6 @@ from src.config import CAMINHO_DIALOGOS
 from src.dados import carregar_json
 from src.reflexoes import escolher_reflexao, CAMINHO_REFLEXOES
 
-
 def test_arquivo_tem_os_3_tipos_com_3_frases():
     """Confere os 3 tipos, com 3 frases de texto em cada lista."""
     reflexoes = carregar_json(CAMINHO_REFLEXOES)
@@ -43,3 +42,4 @@ def test_acertou_sem_assunto_conhecido_usa_o_geral():
     for assunto in [None, "Assunto que não existe"]:
         for _ in range(20):
             assert escolher_reflexao("acertou", assunto) in reflexoes["acertou"]["geral"]
+

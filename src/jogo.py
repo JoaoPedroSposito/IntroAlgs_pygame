@@ -43,6 +43,7 @@ from src.barra import BarraInfluencia
 from src.textos import quebrar_texto
 from src.dialogo import Dialogo
 from src.sprites import pegar_sprite
+from src.reflexoes import escolher_reflexao
 
 def executar_jogo():
     """
@@ -102,6 +103,7 @@ def executar_jogo():
     lupa = Lupa()
     dialogo = Dialogo()
     pontos = 0
+    reflexao = ""
 
     while rodando:
 
@@ -125,8 +127,10 @@ def executar_jogo():
                     pontos = calcular_pontos(barra.valor_atual, suspeito.eh_ia)
                     if suspeito.eh_ia:
                         estado = "vitoria"
+                        reflexao = escolher_reflexao("acertou", dialogo.assunto)
                     else:
                         estado = "derrota"
+                        reflexao = escolher_reflexao("acusou_humano")
                 elif event.key == pygame.K_ESCAPE:
                     # ESC volta ao menu; no menu, ele fecha o jogo
                     if estado == "jogando":
@@ -186,31 +190,32 @@ def executar_jogo():
 
             fala = dialogo.atualizar(tempo_decorrido)
             if fala is not None:
-                quem, texto = fala
-                quem.mensagem_atual = texto
-                quem.tempo_balao = DURACAO_BALAO
-                if quem.eh_ia:
+                participante, texto = fala
+                participante.mensagem_atual = texto
+                participante.tempo_balao = DURACAO_BALAO
+                if participante.eh_ia:
                     barra.subir(AUMENTO_MENSAGEM_IA)     # sobe com atraso: é o delay combinado
 
             if barra.encheu():
                 estado = "derrota"
-
+                pontos = 0
+                reflexao = escolher_reflexao("barra_cheia")
             # painel de Pistas 
             pygame.draw.rect(tela, COR_PAINEL, (PAINEL_X, 100, PAINEL_LARGURA, ALTURA_TELA))
             # linha_y é a posição vertical da linha que vai ser escrita; desce a
             # cada linha escrita, como a caneta descendo no caderno
-            linha_y = 120
+            linha_eixo_y = 120
             for participante in participantes:
                 surface = fonte_nome.render(participante.nome, True, BRANCO)
-                tela.blit(surface, (PAINEL_X + MARGEM_ESQUERDA, linha_y))
-                linha_y += ESPACO_LINHA
+                tela.blit(surface, (PAINEL_X + MARGEM_ESQUERDA, linha_eixo_y))
+                linha_eixo_y += ESPACO_LINHA
                 for pista in participante.pistas_reveladas:
                     for linha in quebrar_texto("- " + pista, fonte_pista, PAINEL_LARGURA - INDENTACAO_PISTA - 10):
                         surface = fonte_pista.render(linha, True, CINZA)
-                        tela.blit(surface, (PAINEL_X + INDENTACAO_PISTA, linha_y))
-                        linha_y += ESPACO_LINHA
+                        tela.blit(surface, (PAINEL_X + INDENTACAO_PISTA, linha_eixo_y))
+                        linha_eixo_y += ESPACO_LINHA
                 # linha em branco entre um participante e o próximo
-                linha_y += ESPACO_LINHA
+                linha_eixo_y += ESPACO_LINHA
 
             # barra de influência
             pygame.draw.rect(tela, COR_FUNDO_BARRA, (BARRA_X, BARRA_Y, BARRA_LARGURA, BARRA_ALTURA))
@@ -220,11 +225,11 @@ def executar_jogo():
             tela.blit(texto, (BARRA_X, BARRA_Y - 28))
 
             linhas_assunto = quebrar_texto("Assunto: " + dialogo.assunto, fonte_pista, LARGURA_ASSUNTO)
-            assunto_y = 20
+            assunto_eixo_y = 20
             for linha in linhas_assunto:
                 surface = fonte_nome.render(linha, True, BRANCO)
-                tela.blit(surface, (20, assunto_y))
-                assunto_y += ESPACO_LINHA
+                tela.blit(surface, (20, assunto_eixo_y))
+                assunto_eixo_y += ESPACO_LINHA
 
             for participante in participantes:
                 if participante.tempo_balao > 0:
@@ -262,9 +267,14 @@ def executar_jogo():
             pontuacao = fonte_pontos_end.render("Pontuação: " + str(pontos), True, (195, 215, 230))
             retangulo = pontuacao.get_rect(center=(LARGURA_TELA // 2, 145))
             tela.blit(pontuacao, retangulo)
-            orientacao = fonte_nome.render("reflexao", True, CINZA)
-            retangulo = orientacao.get_rect(center=(LARGURA_TELA // 2, 390))
-            tela.blit(orientacao, retangulo)
+
+            linhas_reflexao = quebrar_texto(reflexao, fonte_pista, 230)
+            reflexao_eixo_y = 310
+            for linha in linhas_reflexao:
+                surface = fonte_pista.render(linha, True, BRANCO)
+                retangulo = surface.get_rect(centerx=LARGURA_TELA // 2, top=reflexao_eixo_y)
+                tela.blit(surface, retangulo)
+                reflexao_eixo_y += ESPACO_LINHA
         # mostra na janela o que foi desenhado neste frame
         pygame.display.flip()
 
