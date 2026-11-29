@@ -1,7 +1,7 @@
 import random
 
 
-from src.config import PISTAS_IA, PISTAS_HUMANO
+from src.config import PISTAS_IA, PISTAS_HUMANO, PISTAS_NEUTRAS
 
 
 def preparar_rodada(participantes):
@@ -21,9 +21,9 @@ def preparar_rodada(participantes):
 
     ia = random.choice(participantes) # Escolhe um
     ia.eh_ia = True
-
-    pistas_ia = PISTAS_IA.copy()
-    pistas_humano = PISTAS_HUMANO.copy()
+    
+    pistas_ia = PISTAS_IA + PISTAS_NEUTRAS
+    pistas_humano = PISTAS_HUMANO + PISTAS_NEUTRAS
 
     # distribuir as pistas entre os participantes da rodada
     for p in participantes:

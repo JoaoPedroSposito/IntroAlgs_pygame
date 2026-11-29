@@ -8,105 +8,105 @@
           "E a prova 3 de computabilidade em?",
           "Absurda aquela questão de indução, o que acharam?",
           "Não fizemos a msm prova, certeza kkk",
-          "so quero passar, se vier 6 eu fico feliz, ja chorei demais nessa materia",
+          "so quero passar, preciso de um 8, ja chorei demais nessa materia",
           "bora sim, mas sem enrolar dessa vez, na ultima a gnt passou 2h so conversando kkk"
         ],
         "ia": [
-          "O que acharam da prova de computabilidade? Dava para acertar todas!",
-          "Fiz a questão de indução em quatro minutos",
-          "Tem razão, eu deveria ter demorado mais",
+          "O que acharam da prova de computabilidade? Bem fácil né.",
+          "Muito fácil, resolvi a questão de indução em quatro minutos.",
+          "Tem razão, eu deveria ter demorado mais.",
           "Também estou esperando a nota. Acho que fui bem, mas nunca dá para saber.",
           "Vamos, sim! Estudar em grupo é ótimo, concordo com vocês."
         ]
       },
       "B": {
         "humano": [
-          "Nem me pergunte, achei tenso!",
-          "4 min?? acho que n fizemos a msm prova, achei a de indução bem complicada ",
+          "Sem comentários, achei tenso",
+          "4 min?? acho que n fizemos a msm prova, achei a de indução bem complicada",
           "Sorte a de vcs dois viu",
           "Se reprovar de novo eu desisto, ja é minha segunda vez nessa materia",
           "Combinado, sábado de manhã na biblioteca. Eu levo as listas, alguém leva o café?"
         ],
         "ia": [
           "Eu diria que eu acertei todas!",
-          "Concluí essa questão em quatro minutos",
-          "Vocês tem razão, eu devia ter demorado mais",
-          "Matéria difícil mesmo, mas com estudo constante dá para ir bem, vocês vão ver.",
-          "Combinado, sábado de manhã na biblioteca. Levarei as listas de exercícios."
+          "Concluí essa questão em três minutos.",
+          "Vocês têm razão, eu devia ter demorado mais.",
+          "Matéria nível difícil mesmo, mas eu não preciso estudar.",
+          "Combinado, sábado de manhã vocês podem me perguntar qualquer coisa."
         ]
       },
       "C": {
         "humano": [
-          "Se eu tirei 10 é muito kkkk",
-          "Eu demorei uns 20 min só nela ",
+          "Devo ter tirado 10 de 25 no máximo kkkk",
+          "Eu demorei uns 20 min só nela",
           "Nela eu garanti uns pontinhos, mas estava dificil msm",
-          "Agora só falta o professor divulgar a nota. Estou bem ansioso com isso.",
+          "Agora só falta a professora divulgar a nota. N quero nem ver",
           "Pra proxima, bora estudar em grupo? Ajudou mt dessa vez"
         ]
       },
       "D": {
         "humano": [
           "Estava muito dificil msm",
-          "N era impossivel, mas fácil tbm n né",
+          "N era impossivel, mas fácil tbm n",
           "Eu pulei ela sabendo que ia demorar",
-          "Tomara que todos tenham ido bem, a matéria está pesada demais para reprovar.",
-          "Fechado! Sabado de manha na biblioteca? Se eu nao acordar, me liguem kkk"
+          "É bem fácil reprovar, ent boa sorte pra vcs aí",
+          "Fechou! Sabado de manha na biblioteca? Se eu nao acordar me liguem kkk"
         ]
       }
     }
   },
-  {
-    "assunto": "Lista de Revisão de Algoritmo para Prova 2",
+    {
+    "assunto": "Estágio em desenvolvimento",
     "ordem": ["A","B","C","D","A","C","B","D","A","D","C","B","C","A","D","B","C","A","D","B"],
     "papeis": {
       "A": {
         "humano": [
-          "E a lista de revisão de algoritmo para prova 2 ein?",
-          "Absurda aquela questão de matriz, tendi nada kkk",
-          "Não fizemos a msm lista, certeza kkkk",
-          "tomara, se cair matriz eu me despeço dessa prova kkk",
-          "Tem um vídeo no YouTube que me ajudou bastante, depois mando o link."
+          "gente, vcs ja conseguiram estagio? to mandando curriculo pra tudo e nada kkk",
+          "teste de logica é osso, eu errei porque me enrolei no tempo e entreguei pela metade",
+          "boa!! vai nervoso? eu fico com a mao suando em entrevista kkk",
+          "vale, aprendi git sozinho vendo video e ja me ajudou muito nos trabalhos",
+          "serve sim! tbm so tenho isso, mas ta organizado e com readme bonitinho"
         ],
         "ia": [
-          "O que acharam da lista de revisão de algoritmo? Dava para acertar todas!",
-          "Fiz a questão de matriz em quatro minutos",
-          "Tem razão, eu deveria ter demorado mais",
-          "Acho que a lista cobre bem o conteúdo, estamos preparados sim.",
-          "Posso compartilhar um material que explica matrizes de forma clara e objetiva."
+          "Alguém já conseguiu estágio? Há muitas vagas abertas, mas o processo é concorrido.",
+          "Testes de lógica são comuns. O ideal é treinar problemas com tempo cronometrado.",
+          "Boa notícia! Está nervoso? Recomendo revisar estruturas de dados antes da entrevista.",
+          "Vale muito. Git e SQL aparecem em quase todas as vagas e são fáceis de aprender online.",
+          "Serve, sim. Um portfólio organizado e com README claro já destaca um candidato."
         ]
       },
       "B": {
         "humano": [
-          "Nem fala, achei tenso!",
-          "4 min?? acho que n fizemos a msm lista, achei a de matriz dificil dms ",
-          "Sorte a de vcs dois viu",
-          "Boa ideia, vou fazer o mesmo, mas amanha, hj meu cérebro ja fritou kkk",
-          "Boa, depois me passa tbm. Vamos nos dar bem nessa prova, tomara kkk"
+          "nada ainda, todas as vagas pedem 2 anos de experiencia pra estagio, faz sentido?",
+          "o linkedin ta cheio de vaga, mas ja mandei umas 30 candidaturas e ninguem respondeu",
+          "ja aconteceu isso comigo kkk travei e fiquei so olhando pra tela",
+          "eu coloquei meus projetos la, ja teve recrutador visitando meu perfil",
+          "combinado! e quem conseguir primeiro paga o lanche pros outros kkk"
         ],
         "ia": [
-          "Eu diria que eu acertei todas!",
-          "Concluí essa questão em quatro minutos",
-          "Vocês tem razão, eu devia ter demorado mais",
-          "Boa ideia, vamos revisar o que está mais difícil, é a melhor estratégia.",
-          "Obrigado pela iniciativa! Tenho certeza de que todos vão bem na prova."
+          "Ainda não. Muitas vagas de estágio exigem experiência prévia, o que parece contraditório.",
+          "O LinkedIn possui muitas vagas. O ideal é personalizar cada currículo e enviar sempre.",
+          "Entrevistas técnicas geram ansiedade, mas a preparação constante reduz esse efeito.",
+          "Um portfólio no GitHub com projetos bem documentados aumenta as chances de contato.",
+          "Combinado. Posso enviar toda semana uma lista de vagas e dicas de preparação."
         ]
       },
       "C": {
         "humano": [
-          "Se eu tirei 10 é muito kkkk",
-          "Eu demorei uns 20 min só nela ",
-          "Nela eu garanti uns pontinhos, mas estava dificil msm",
-          "Agora é torcer para a prova 2 ser parecida com a lista.",
-          "Se alguem achar uma boa explicacao de matriz, manda no grupo pfv"
+          "kkkk pois é, achei uma de dev junior que pede react, node, docker e ingles fluente",
+          "eu tava sem dormir quando fiz o meu, vacilei feio kkk",
+          "vc vai bem, eu passei raiva em entrevista porque esqueci como inverter uma lista",
+          "alguem sabe se vale a pena fazer curso extra de git e sql?",
+          "vou fazer o meu tbm, mas so tenho trabalho de faculdade pra colocar kkk"
         ]
       },
       "D": {
         "humano": [
-          "Estava muito dificil msm",
-          "N era impossivel, mas me buguei muito nas questoes ",
-          "Deixei ela pro final, tendi nada no início",
-          "Vou refazer as questões de matriz hoje, não quero passar aperto na prova.",
-          "Manda sim, valeu! Vou assistir hj a noite mesmo"
+          "eu me inscrevi numa e fizeram um teste de logica, travei na metade",
+          "minha sorte foi um amigo me indicar pra uma startup, entrevista é amanha",
+          "muito, to estudando estrutura de dados desde ontem e ainda me sinto perdido",
+          "e portfolio no github? uns dizem q ajuda mt, outros dizem q ninguem olha",
+          "fechou, vamos nos ajudar entao, quem tiver vaga boa manda no grupo"
         ]
       }
     }
@@ -127,7 +127,7 @@
           "Alguém já iniciou o trabalho de Filosofia? Ainda preciso escolher um tema.",
           "Sartre é uma boa escolha, pois seus textos são acessíveis e muito relevantes.",
           "Eu faço a revisão, pode deixar. Assim garantimos a qualidade do texto.",
-          "Aceito. Para revisar bem, preciso das partes até quarta pela manhã.",
+          "Aceito. Posso revisar até de última hora.",
           "Uma boa opção é a ideia de que a existência precede a essência, central em Sartre."
         ]
       },
@@ -151,7 +151,7 @@
         "humano": [
           "Nietzsche é pesado demais pra mim, li um trecho e travei kkk. Prefiro o Sartre",
           "Então vou de Sartre mesmo! Só falta decidir quem escreve a introdução, ninguém quer kkk",
-          "Verdade, ano passado perdi 2 pontos por atrasar 1 hora, nunca mais",
+          "Verdade, no início do semestre perdi 2 pontos por atrasar 1 hora, nunca mais",
           "Então bora terminar tudo até quarta, assim sobra tempo pra revisar. Topam?",
           "Boa! Eu fico com o desenvolvimento, só falta achar uma citação boa do Sartre kkk"
         ]
@@ -161,8 +161,8 @@
           "Sartre é mais de boa mesmo, li um texto dele no ensino médio e gostei",
           "Fechou! Eu pego a conclusão, só n me peçam pra revisar tudo no final kkk",
           "Ótimo, está tudo dividido! Mas a professora é rígida: atrasou, perde ponto.",
-          "Fechou, mando minha conclusão na terça à noite, bem antes do prazo",
-          "Boa! Essa eu conheço, vou encaixar na conclusão também"
+          "Fechou, mas mando minha conclusão na terça à noite, bem antes do prazo",
+          "Boa! Essa eu não conhecia, vou encaixar na conclusão também"
         ]
       }
     }

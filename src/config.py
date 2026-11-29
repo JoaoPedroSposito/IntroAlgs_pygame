@@ -16,9 +16,9 @@ LADO_PARTICIPANTE = 100
 
 # barra de nfluencia
 BARRA_MAXIMO = 100
-ATRASO_BARRA = (4.0, 6.0)
-AUMENTO_ESCANEAMENTO = 15
-AUMENTO_MENSAGEM_IA = 20 
+ATRASO_BARRA = (3.0, 6.0)
+AUMENTO_ESCANEAMENTO = 20
+AUMENTO_MENSAGEM_IA = 20
 # visual barra 
 BARRA_X = 260
 BARRA_Y = 50
@@ -29,9 +29,9 @@ COR_FUNDO_BARRA = (60, 60, 80)
 
 # dialogo
 CAMINHO_DIALOGOS = "data/dialogos.json"
-ATRASO_HUMANO = (2.5, 5.0)     
-ATRASO_IA = (0.5, 2.5)         
-DURACAO_BALAO = 6              
+ATRASO_HUMANO = (3, 6)     
+ATRASO_IA = (0.5, 3)         
+DURACAO_BALAO = 6          
 LARGURA_BALAO = 185 
 LARGURA_ASSUNTO = 150       
 
@@ -46,19 +46,27 @@ MARGEM_ESQUERDA = 15
 
 # pistas
 PISTAS_IA = [
-    "Respondeu quase na mesma hora.",
-    "Enviou sem aparecer 'digitando'.",
-    "Sempre o mesmo intervalo entre falas.",
-    "Nenhuma troca de aba na conversa.",
-    "Nenhuma tecla de apagar usada."
+    "Escreve com pontuação impecável.",
+    "Quase nunca usa abreviações ou gírias.",
+    "Responde logo depois de cada mensagem.",
+    "Concorda com quase tudo que vê.",
+    "Não reclama de nada.",  
+    "Oferece ajuda e sugestões sem ninguém pedir.",
+    "Fala com certeza, sempre.",
 ]
 PISTAS_HUMANO = [
-    "Digitou, parou e depois continuou.",
-    "Trocou rápido de janela no meio.",
-    "Apagou palavras antes de enviar.",
-    "Demorou um pouco pra responder.",
-    "Status 'digitando' piscou duas vezes.",
-    "Pausou no meio antes de concluir."
+    "Usa gírias e abreviações.",
+    "Conta o que aconteceu com ele.",
+    "Reclama de alguma dificuldade do dia.",  
+    "Demora um pouco para responder.",
+    "Discorda ou briga com alguém.",
+    "Escreve com cuidado, sem gírias.",
+    "Admite que travou ou não sabe algo.",
+]
+PISTAS_NEUTRAS = [
+    "Participa da conversa do começo ao fim.",
+    "Escreve mensagens de tamanho médio.",
+    "Fala de estudo e de trabalho.",
 ]
 
 # balão de fala
