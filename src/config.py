@@ -33,7 +33,7 @@ ATRASO_HUMANO = (3.5, 7.0)
 ATRASO_IA = (2, 4.5)         
 DURACAO_BALAO = 7          
 LARGURA_BALAO = 185 
-LARGURA_ASSUNTO = 150       
+LARGURA_ASSUNTO = 220      
 
 # painel de pistas
 PAINEL_X = 700

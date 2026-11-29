@@ -276,7 +276,8 @@ def executar_jogo():
             texto = fonte_nome.render("INFLUÊNCIA DA IA: " + str(int(barra.valor_atual)) + "%", True, BRANCO)
             tela.blit(texto, (BARRA_X, BARRA_Y - 28))
 
-            linhas_assunto = quebrar_texto("Assunto: " + dialogo.assunto, fonte_pista, LARGURA_ASSUNTO)
+            texto_assunto = ("Assunto: " + dialogo.assunto).replace(" de ", " de\u00a0")
+            linhas_assunto = quebrar_texto(texto_assunto, fonte_nome, LARGURA_ASSUNTO)
             assunto_eixo_y = 20
             for linha in linhas_assunto:
                 surface = fonte_nome.render(linha, True, BRANCO)
