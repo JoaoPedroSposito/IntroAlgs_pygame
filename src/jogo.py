@@ -226,7 +226,16 @@ def executar_jogo():
             if lupa.atualizar(sob_lupa, tempo_decorrido):
                 if lupa.escaneando.revelar_pista():
                     barra.subir_escaneamento(AUMENTO_ESCANEAMENTO)
-
+            """mostra a progressão de identificação de pista."""
+            if sob_lupa is not None and sob_lupa.pistas_disponiveis:
+                retrato = sob_lupa.rect
+                progresso = lupa.progresso / lupa.tempo_escaneamento
+                largura_cheia = int(retrato.width*progresso)
+                trilho = pygame.Rect(retrato.left, retrato.bottom + 5, retrato.width, 4)
+                pygame.draw.rect(tela,(55,84,110),trilho)
+                if largura_cheia > 0:
+                    preenchimento = (trilho.x,trilho.y, largura_cheia,trilho.height)
+                    pygame.draw.rect(tela,(99,235,255), preenchimento)
             barra.atualizar(tempo_decorrido)
 
             fala = dialogo.atualizar(tempo_decorrido)
