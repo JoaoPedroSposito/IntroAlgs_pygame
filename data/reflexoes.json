@@ -1,0 +1,34 @@
+{
+  "acertou": {
+      "geral": [
+        "A IA quase sempre concordou e não discordou de ninguém. Cuidado com quem só concorda.",
+        "A IA escreveu sem gíria, sem abreviação e sem detalhes pessoais. Fique de olho nesses comportamentos.",
+        "As falas da IA foram genéricas e muito seguras. consiga outras pistas, não só no tom."
+      ],
+      "Prova 3 de Computabilidade": [
+        "A IA se gabou de achar a prova fácil e resolver muito rápido. Quem nunca erra é de se desconfiar.",
+        "Quando contestada, a IA concordou na hora. Ela tende a dar razão a quem fala com ela.",
+        "A IA escreveu sempre certinho, sem gíria nem abreviação. Isso sozinho não prova nada, mas fique de olho."
+      ],
+      "Estágio em desenvolvimento": [
+        "A IA deu conselhos prontos e nunca contou uma falha própria. Os humanos falaram de nervosismo e de travar.",
+        "A IA falou como manual de carreira: frases completas, dicas gerais e nenhuma história pessoal.",
+        "A IA se ofereceu para ajudar com tudo e nunca reclamou de nada. É pista, nunca prova."
+      ],
+      "Trabalho de Filosofia": [
+        "A IA elogiou todas as ideias e aceitou tudo. Observe bem quem nunca discorda de nada.",
+        "Os humanos falaram de prazo, nota e medo de perder ponto. A IA só concordou e não demonstrou medo nem dificuldade nenhuma.",
+        "A IA falou como texto pronto: frases completas e bem estruturadas. É pista, nunca prova."
+      ]
+  },
+  "acusou_humano": [
+    "Você acusou uma pessoa de verdade. Texto formal ou perfeito não prova que veio de IA.",
+    "Acusar sem evidência pode ser injusto. Procure mais de um sinal antes de concluir algo.",
+    "Detectores de IA já apontaram pessoas inocentes. Confirme antes de culpar alguém."
+  ],
+  "barra_cheia": [
+    "A IA influenciou a conversa sem ser notada. Nem todo conteúdo de IA avisa que é de IA.",
+    "Textos de IA podem parecer confiáveis e se espalhar rápido. Investigue sempre a fonte.",
+    "Antes de aceitar ou compartilhar algo, pergunte quem escreveu e com base em quê."
+  ]
+}

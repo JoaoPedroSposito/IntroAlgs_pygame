@@ -1,0 +1,170 @@
+[
+  {
+    "assunto": "Prova 3 de Computabilidade",
+    "ordem": ["A","B","C","D","A","C","B","D","A","D","C","B","C","A","D","B","C","A","D","B"],
+    "papeis": {
+      "A": {
+        "humano": [
+          "E a prova 3 de computabilidade em?",
+          "Absurda aquela questão de indução, o que acharam?",
+          "Não fizemos a msm prova, certeza kkk",
+          "so quero passar, preciso de um 8, ja chorei demais nessa materia",
+          "bora sim, mas sem enrolar dessa vez, na ultima a gnt passou 2h so conversando kkk"
+        ],
+        "ia": [
+          "O que acharam da prova de computabilidade? Bem fácil né.",
+          "Muito fácil, resolvi a questão de indução em quatro minutos.",
+          "Tem razão, eu deveria ter demorado mais.",
+          "Também estou esperando a nota. Acho que fui bem, mas nunca dá para saber.",
+          "Vamos, sim! Estudar em grupo é ótimo, concordo com vocês."
+        ]
+      },
+      "B": {
+        "humano": [
+          "Sem comentários, achei tenso",
+          "4 min?? acho que n fizemos a msm prova, achei a de indução bem complicada",
+          "Sorte a de vcs dois viu",
+          "Se reprovar de novo eu desisto, ja é minha segunda vez nessa materia",
+          "Combinado, sábado de manhã na biblioteca. Eu levo as listas, alguém leva o café?"
+        ],
+        "ia": [
+          "Eu diria que eu acertei todas!",
+          "Concluí essa questão em três minutos.",
+          "Vocês têm razão, eu devia ter demorado mais.",
+          "Matéria nível difícil mesmo, mas eu não preciso estudar.",
+          "Combinado, sábado de manhã vocês podem me perguntar qualquer coisa."
+        ]
+      },
+      "C": {
+        "humano": [
+          "Devo ter tirado 10 de 25 no máximo kkkk",
+          "Eu demorei uns 20 min só nela",
+          "Nela eu garanti uns pontinhos, mas estava dificil msm",
+          "Agora só falta a professora divulgar a nota. N quero nem ver",
+          "Pra proxima, bora estudar em grupo? Ajudou mt dessa vez"
+        ]
+      },
+      "D": {
+        "humano": [
+          "Estava muito dificil msm",
+          "N era impossivel, mas fácil tbm n",
+          "Eu pulei ela sabendo que ia demorar",
+          "É bem fácil reprovar, ent boa sorte pra vcs aí",
+          "Fechou! Sabado de manha na biblioteca? Se eu nao acordar me liguem kkk"
+        ]
+      }
+    }
+  },
+    {
+    "assunto": "Estágio em desenvolvimento",
+    "ordem": ["A","B","C","D","A","C","B","D","A","D","C","B","C","A","D","B","C","A","D","B"],
+    "papeis": {
+      "A": {
+        "humano": [
+          "gente, vcs ja conseguiram estagio? to mandando curriculo pra tudo e nada kkk",
+          "teste de logica é osso, eu errei porque me enrolei no tempo e entreguei pela metade",
+          "boa!! vai nervoso? eu fico com a mao suando em entrevista kkk",
+          "vale, aprendi git sozinho vendo video e ja me ajudou muito nos trabalhos",
+          "serve sim! tbm so tenho isso, mas ta organizado e com readme bonitinho"
+        ],
+        "ia": [
+          "Alguém já conseguiu estágio? Há muitas vagas abertas, mas o processo é concorrido.",
+          "Testes de lógica são comuns. O ideal é treinar problemas com tempo cronometrado.",
+          "Boa notícia! Está nervoso? Recomendo revisar estruturas de dados antes da entrevista.",
+          "Vale muito. Git e SQL aparecem em quase todas as vagas e são fáceis de aprender online.",
+          "Serve, sim. Um portfólio organizado e com README claro já destaca um candidato."
+        ]
+      },
+      "B": {
+        "humano": [
+          "nada ainda, todas as vagas pedem 2 anos de experiencia pra estagio, faz sentido?",
+          "o linkedin ta cheio de vaga, mas ja mandei umas 30 candidaturas e ninguem respondeu",
+          "ja aconteceu isso comigo kkk travei e fiquei so olhando pra tela",
+          "eu coloquei meus projetos la, ja teve recrutador visitando meu perfil",
+          "combinado! e quem conseguir primeiro paga o lanche pros outros kkk"
+        ],
+        "ia": [
+          "Ainda não. Muitas vagas de estágio exigem experiência prévia, o que parece contraditório.",
+          "O LinkedIn possui muitas vagas. O ideal é personalizar cada currículo e enviar sempre.",
+          "Entrevistas técnicas geram ansiedade, mas a preparação constante reduz esse efeito.",
+          "Um portfólio no GitHub com projetos bem documentados aumenta as chances de contato.",
+          "Combinado. Posso enviar toda semana uma lista de vagas e dicas de preparação."
+        ]
+      },
+      "C": {
+        "humano": [
+          "kkkk pois é, achei uma de dev junior que pede react, node, docker e ingles fluente",
+          "eu tava sem dormir quando fiz o meu, vacilei feio kkk",
+          "vc vai bem, eu passei raiva em entrevista porque esqueci como inverter uma lista",
+          "alguem sabe se vale a pena fazer curso extra de git e sql?",
+          "vou fazer o meu tbm, mas so tenho trabalho de faculdade pra colocar kkk"
+        ]
+      },
+      "D": {
+        "humano": [
+          "eu me inscrevi numa e fizeram um teste de logica, travei na metade",
+          "minha sorte foi um amigo me indicar pra uma startup, entrevista é amanha",
+          "muito, to estudando estrutura de dados desde ontem e ainda me sinto perdido",
+          "e portfolio no github? uns dizem q ajuda mt, outros dizem q ninguem olha",
+          "fechou, vamos nos ajudar entao, quem tiver vaga boa manda no grupo"
+        ]
+      }
+    }
+  },
+  {
+    "assunto": "Trabalho de Filosofia",
+    "ordem": ["A","B","C","D","A","C","B","D","A","D","C","B","C","A","D","B","C","A","D","B"],
+    "papeis": {
+      "A": {
+        "humano": [
+          "gente, ja comecaram o trabalho de filosofia? eu nem escolhi o tema ainda kkk",
+          "Sartre é daora mesmo, li um trecho no cursinho e fiquei viciado kkkk",
+          "eu reviso então, sou chato com virgula e acento mesmo, pode deixar",
+          "topo, mas me mandem as partes até quarta cedo, senão n dá tempo de revisar",
+          "Procure aquela de que a existência precede a essência, sempre funciona bem em trabalhos."
+        ],
+        "ia": [
+          "Alguém já iniciou o trabalho de Filosofia? Ainda preciso escolher um tema.",
+          "Sartre é uma boa escolha, pois seus textos são acessíveis e muito relevantes.",
+          "Eu faço a revisão, pode deixar. Assim garantimos a qualidade do texto.",
+          "Aceito. Posso revisar até de última hora.",
+          "Uma boa opção é a ideia de que a existência precede a essência, central em Sartre."
+        ]
+      },
+      "B": {
+        "humano": [
+          "Nem comecei ainda, pensei em escolher Nietzsche, gosto dms da obra dele",
+          "Posso escrever a introdução, desde que alguém faça a conclusão. Detesto concluir.",
+          "Te entendo po, mas é a regra, a gnt podia entregar na quinta ja, adiantar isso.",
+          "Eu mando a introdução amanhã mesmo, ja tenho o rascunho pronto kkk",
+          "Está tudo certo então. Se der bom, sai nota boa e sobra o fim de semana livre."
+        ],
+        "ia": [
+          "Também não comecei. Pensei em Nietzsche, a obra dele parece muito interessante.",
+          "Posso escrever a introdução, sem problemas. Podemos dividir as partes igualmente.",
+          "Pontualidade é importante mesmo, melhor terminarmos com antecedência.",
+          "Enviarei a introdução ainda hoje, já tenho um rascunho bem encaminhado.",
+          "Excelente! Assim o trabalho fica bem completo e coeso."
+        ]
+      },
+      "C": {
+        "humano": [
+          "Nietzsche é pesado demais pra mim, li um trecho e travei kkk. Prefiro o Sartre",
+          "Então vou de Sartre mesmo! Só falta decidir quem escreve a introdução, ninguém quer kkk",
+          "Verdade, no início do semestre perdi 2 pontos por atrasar 1 hora, nunca mais",
+          "Então bora terminar tudo até quarta, assim sobra tempo pra revisar. Topam?",
+          "Boa! Eu fico com o desenvolvimento, só falta achar uma citação boa do Sartre kkk"
+        ]
+      },
+      "D": {
+        "humano": [
+          "Sartre é mais de boa mesmo, li um texto dele no ensino médio e gostei",
+          "Fechou! Eu pego a conclusão, só n me peçam pra revisar tudo no final kkk",
+          "Ótimo, está tudo dividido! Mas a professora é rígida: atrasou, perde ponto.",
+          "Fechou, mas mando minha conclusão na terça à noite, bem antes do prazo",
+          "Boa! Essa eu não conhecia, vou encaixar na conclusão também"
+        ]
+      }
+    }
+  }
+]
