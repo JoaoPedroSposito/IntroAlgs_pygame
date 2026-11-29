@@ -1,4 +1,4 @@
-# Nome do Jogo
+# Quem é a IA?
 
 Projeto final da disciplina de Introdução a Algoritmos/Programação, desenvolvido com Python e Pygame.
 
@@ -63,8 +63,8 @@ Os tempos, atrasos e o quanto a barra aumenta ficam em `src/config.py`.
 ### 1. Clonar o repositório
 
 ```bash
-git clone LINK_DO_REPOSITORIO
-cd NOME_DA_PASTA
+git clone git clone https://github.com/JoaoPedroSposito/IntroAlgs_pygame.git
+cd cd IntroAlgs_pygame
 pip install -r requirements.txt
 python main.py
 ```
