@@ -254,22 +254,46 @@ def executar_jogo():
                 reflexao = escolher_reflexao("barra_cheia")
                 if som_derrota is not None:
                     som_derrota.play()
-            # painel de Pistas 
-            pygame.draw.rect(tela, COR_PAINEL, (PAINEL_X, 100, PAINEL_LARGURA, ALTURA_TELA))
-            # linha_y é a posição vertical da linha que vai ser escrita; desce a
-            # cada linha escrita, como a caneta descendo no caderno
-            linha_eixo_y = 120
+                        # Painel de pistas
+            painel = pygame.Rect(PAINEL_X, 100, PAINEL_LARGURA, ALTURA_TELA - 100)
+            cor_borda = (55, 84, 110)
+            cor_ciano = (99, 235, 255)
+
+            pygame.draw.rect(tela, COR_PAINEL, painel)
+            pygame.draw.rect(tela, cor_borda, painel, 1)
+
+            texto_x = painel.left + MARGEM_ESQUERDA
+            largura_util = painel.width - 2 * MARGEM_ESQUERDA
+            titulo = fonte_nome.render("Pistas coletadas", True, cor_ciano)
+            tela.blit(titulo, (texto_x, painel.top + 12))
+
+            linha_y = painel.top + 52
+            painel_vazio = True
+
             for participante in participantes:
-                surface = fonte_nome.render(participante.nome, True, BRANCO)
-                tela.blit(surface, (PAINEL_X + MARGEM_ESQUERDA, linha_eixo_y))
-                linha_eixo_y += ESPACO_LINHA
-                for pista in participante.pistas_reveladas:
-                    for linha in quebrar_texto("- " + pista, fonte_pista, PAINEL_LARGURA - INDENTACAO_PISTA - 10):
-                        surface = fonte_pista.render(linha, True, CINZA)
-                        tela.blit(surface, (PAINEL_X + INDENTACAO_PISTA, linha_eixo_y))
-                        linha_eixo_y += ESPACO_LINHA
-                # linha em branco entre um participante e o próximo
-                linha_eixo_y += ESPACO_LINHA
+                if participante.pistas_reveladas:
+                    painel_vazio = False
+                    pygame.draw.line(tela, cor_borda,(texto_x, linha_y - 5),(texto_x + largura_util, linha_y - 5))
+
+                    nome = fonte_nome.render(participante.nome, True, BRANCO)
+                    tela.blit(nome, (texto_x, linha_y))
+                    linha_y += ESPACO_LINHA
+
+                    for pista in participante.pistas_reveladas:
+                        linhas = quebrar_texto("- " + pista, fonte_pista, largura_util)
+                        for linha in linhas:
+                            texto = fonte_pista.render(linha, True, CINZA)
+                            tela.blit(texto, (texto_x, linha_y))
+                            linha_y += ESPACO_LINHA
+
+                    linha_y += 10
+
+            if painel_vazio:
+                dica = "Mantenha a lupa sobre um participante para revelar uma pista."
+                for linha in quebrar_texto(dica, fonte_pista, largura_util):
+                    texto = fonte_pista.render(linha, True, CINZA)
+                    tela.blit(texto, (texto_x, linha_y))
+                    linha_y += ESPACO_LINHA
 
             # barra de influência
             pygame.draw.rect(tela, COR_FUNDO_BARRA, (BARRA_X, BARRA_Y, BARRA_LARGURA, BARRA_ALTURA))
