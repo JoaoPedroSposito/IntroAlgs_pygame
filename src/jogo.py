@@ -41,6 +41,13 @@ from src.config import (
     MARGEM_Y_BALAO,
     DISTANCIA_BALAO,
     CAMINHO_SPRITES,
+    CAMINHO_MUSICA,
+    VOLUME_MUSICA,
+    VOLUME_MUSICA_JOGANDO,
+    CAMINHO_SOM_DERROTA,
+    VOLUME_SOM_DERROTA,
+    CAMINHO_SOM_VITORIA,
+    VOLUME_SOM_VITORIA
 )
 from src.participante import Participante
 from src.lupa import Lupa
@@ -63,6 +70,20 @@ def executar_jogo():
         3) desenha tudo do zero e mostra na tela
     """
     pygame.init()
+    som_vitoria = None
+    som_derrota = None
+    try:
+        pygame.mixer.init()
+        pygame.mixer.music.load(CAMINHO_MUSICA)
+        pygame.mixer.music.set_volume(VOLUME_MUSICA)
+        pygame.mixer.music.play(-1)
+        som_derrota = pygame.mixer.Sound(CAMINHO_SOM_DERROTA)
+        som_vitoria =  pygame.mixer.Sound(CAMINHO_SOM_VITORIA)
+        som_derrota.set_volume(VOLUME_SOM_DERROTA)
+        som_vitoria.set_volume(VOLUME_SOM_VITORIA)
+    except pygame.error:
+        pass   
+
     tela = pygame.display.set_mode((LARGURA_TELA,ALTURA_TELA))
     pygame.display.set_caption(TITULO_JOGO)
 
@@ -134,9 +155,13 @@ def executar_jogo():
                     if suspeito.eh_ia:
                         estado = "vitoria"
                         reflexao = escolher_reflexao("acertou", dialogo.assunto)
+                        if som_vitoria is not None:
+                            som_vitoria.play()
                     else:
                         estado = "derrota"
                         reflexao = escolher_reflexao("acusou_humano")
+                        if som_derrota is not None:
+                            som_derrota.play()
                 elif event.key == pygame.K_ESCAPE:
                     # ESC volta ao menu; no menu, ele fecha o jogo
                     if estado == "jogando":
@@ -158,6 +183,12 @@ def executar_jogo():
         # lembrem de usar a variavel e n get_pos() toda hora
         local_mouse = pygame.mouse.get_pos()  
         tela.fill(AZUL_NOTURNO)
+
+        if pygame.mixer.get_init():
+            if estado == "jogando":
+                pygame.mixer.music.set_volume(VOLUME_MUSICA_JOGANDO)
+            else:
+                pygame.mixer.music.set_volume(VOLUME_MUSICA)
 
         if estado == "menu":
             tela.blit(fundo_menu, (0, 0))
@@ -206,6 +237,8 @@ def executar_jogo():
                 estado = "derrota"
                 pontos = 0
                 reflexao = escolher_reflexao("barra_cheia")
+                if som_derrota is not None:
+                    som_derrota.play()
             # painel de Pistas 
             pygame.draw.rect(tela, COR_PAINEL, (PAINEL_X, 100, PAINEL_LARGURA, ALTURA_TELA))
             # linha_y é a posição vertical da linha que vai ser escrita; desce a
@@ -269,6 +302,7 @@ def executar_jogo():
             else:
                 tela.blit(fundo_end, (0,0))
                 mensagem = "Você deixou a IA dominar"
+                
             titulo_end = fonte_end.render(mensagem, True, (99, 235, 255))
             retangulo = titulo_end.get_rect(center=(LARGURA_TELA // 2, 70))
             tela.blit(titulo_end, retangulo)

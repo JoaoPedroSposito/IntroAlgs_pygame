@@ -69,7 +69,7 @@ ESPESSURA_BORDA_BALAO = 2
 RAIO_CANTO_BALAO = 10                  
 MARGEM_X_BALAO = 8                     
 MARGEM_Y_BALAO = 6                     
-DISTANCIA_BALAO = 5                  
+DISTANCIA_BALAO = 10                 
 
 # cores
 BRANCO = (255, 255, 255)
@@ -80,3 +80,12 @@ COR_SUSPEITO = (220, 60, 60)
 
 # arquivos
 CAMINHO_SPRITES = "assets/imagens/spritesheet.bmp"
+
+# sons
+CAMINHO_MUSICA = "assets/sons/jogando.mp3"
+CAMINHO_SOM_DERROTA = "assets/sons/derrota.mp3"
+CAMINHO_SOM_VITORIA = "assets/sons/vitoria.mp3"
+VOLUME_MUSICA = 0.5
+VOLUME_MUSICA_JOGANDO = 0.2
+VOLUME_SOM_DERROTA = 0.4
+VOLUME_SOM_VITORIA = 0.8
