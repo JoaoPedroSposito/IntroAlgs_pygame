@@ -124,9 +124,11 @@ def executar_jogo():
         Participante("Tiago", 600, 460, (230,  110, 170)),            
     ] 
 
-    posicoes_x = [76, 388, 699, 1011]
-    for i in range(len(participantes)):
-        participantes[i].imagem = pegar_sprite(CAMINHO_SPRITES, posicoes_x[i], 57, 258, 258, LADO_PARTICIPANTE / 258)
+    posicoes_x = [81,750,1417,2084]
+    topo_rosto = 434
+    lado_recorte = 598
+    for i,participante in enumerate(participantes):
+        participante.imagem = pegar_sprite(CAMINHO_SPRITES,posicoes_x[i],topo_rosto,lado_recorte,lado_recorte,LADO_PARTICIPANTE/lado_recorte)
 
     estado = "menu"
     suspeito = None
