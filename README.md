@@ -63,8 +63,8 @@ Os tempos, atrasos e o quanto a barra aumenta ficam em `src/config.py`.
 ### 1. Clonar o repositório
 
 ```bash
-git clone git clone https://github.com/JoaoPedroSposito/IntroAlgs_pygame.git
-cd cd IntroAlgs_pygame
+git clone https://github.com/JoaoPedroSposito/IntroAlgs_pygame.git
+cd IntroAlgs_pygame
 pip install -r requirements.txt
 python main.py
 ```
