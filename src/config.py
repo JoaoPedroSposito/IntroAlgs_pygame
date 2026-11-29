@@ -73,7 +73,7 @@ PISTAS_NEUTRAS = [
 # balão de fala
 COR_BALAO = (255, 255, 255)
 COR_BORDA_BALAO = (212, 212, 212)    
-COR_TEXTO_BALAO = (0, 0, 0)
+COR_TEXTO_BALAO = (255,255,255)
 ESPESSURA_BORDA_BALAO = 2
 RAIO_CANTO_BALAO = 10                  
 MARGEM_X_BALAO = 8                     

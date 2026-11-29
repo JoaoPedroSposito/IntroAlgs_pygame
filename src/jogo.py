@@ -99,6 +99,10 @@ def executar_jogo():
     instrucao_menu = fonte_instrucao.render("Pressione Enter Para Jogar", True, (195, 215, 230))
     pos_titulo = titulo_menu.get_rect(center=(LARGURA_TELA // 2, 220))
     pos_instrucao = instrucao_menu.get_rect(center=(LARGURA_TELA // 2, 275))
+    """João: criação dos balõezinhos de diálogo"""
+    balao_fala = pygame.image.load("assets/imagens/sprite_balaozinho_de_fala.png").convert_alpha()
+    balao_esquerda = balao_fala.subsurface((110,138,1122,428))
+    balao_direita = pygame.transform.flip(balao_esquerda,True,False)
 
     fundo_menu = pygame.image.load("assets/imagens/menu.png").convert()
     fundo_menu = pygame.transform.scale(fundo_menu, tela.get_size())
@@ -221,7 +225,7 @@ def executar_jogo():
             # aí a pista do participante escaneado é revelada
             if lupa.atualizar(sob_lupa, tempo_decorrido):
                 if lupa.escaneando.revelar_pista():
-                   barra.subir_escaneamento(AUMENTO_ESCANEAMENTO)
+                    barra.subir_escaneamento(AUMENTO_ESCANEAMENTO)
 
             barra.atualizar(tempo_decorrido)
 
@@ -273,25 +277,30 @@ def executar_jogo():
             for participante in participantes:
                 if participante.tempo_balao > 0:
                     participante.tempo_balao -= tempo_decorrido
-                    linhas = quebrar_texto(participante.mensagem_atual, fonte_pista, LARGURA_BALAO - 2 * MARGEM_X_BALAO)
-                    altura = len(linhas) * ESPACO_LINHA + 2 * MARGEM_Y_BALAO
-                    if participante.rect.centerx < LARGURA_TELA // 2:
-                        balao_x = participante.rect.right + DISTANCIA_BALAO                    # coluna da esquerda: abre para a direita
+                    margem_ponta = 16
+                    largura_texto = LARGURA_BALAO -2 *MARGEM_X_BALAO - margem_ponta
+                    linhas = quebrar_texto(participante.mensagem_atual, fonte_pista, largura_texto)
+                    altura = len(linhas)*ESPACO_LINHA + 2* MARGEM_Y_BALAO
+                    if participante.rect.centerx < LARGURA_TELA//2:
+                        sprite_balao = balao_esquerda
+                        balao_x = participante.rect.right + DISTANCIA_BALAO
+                        texto_x = balao_x + margem_ponta + MARGEM_X_BALAO
                     else:
-                        balao_x = participante.rect.left - DISTANCIA_BALAO - LARGURA_BALAO     # coluna da direita: abre para a esquerda
-
-                    balao = pygame.Rect(balao_x, participante.rect.top, LARGURA_BALAO, altura)
-                    pygame.draw.rect(tela, COR_BALAO, balao, border_radius=RAIO_CANTO_BALAO)
-                    pygame.draw.rect(tela, COR_BORDA_BALAO, balao, ESPESSURA_BORDA_BALAO, border_radius=RAIO_CANTO_BALAO)
-
-                    distancia_topo_balao = balao.top + MARGEM_Y_BALAO
+                        sprite_balao = balao_direita
+                        balao_x = participante.rect.left - DISTANCIA_BALAO - LARGURA_BALAO
+                        texto_x = balao_x + MARGEM_X_BALAO
+                    balao_y = participante.rect.top
+                    imagem_balao = pygame.transform.scale(sprite_balao,(LARGURA_BALAO,altura))
+                    tela.blit(imagem_balao,(balao_x,balao_y))
+                    texto_y = balao_y + MARGEM_Y_BALAO 
                     for linha in linhas:
                         surface = fonte_pista.render(linha, True, COR_TEXTO_BALAO)
-                        tela.blit(surface, (balao.left + MARGEM_X_BALAO, distancia_topo_balao))
-                        distancia_topo_balao += ESPACO_LINHA
+                        tela.blit(surface,(texto_x,texto_y))
+                        texto_y += ESPACO_LINHA
+                
 
             #Lupa
-             # desenhada por último para ficar por cima de tudo
+            # desenhada por último para ficar por cima de tudo
             imagem_lupa = lupa_ativa if sob_lupa is not None else lupa_normal
             tela.blit(imagem_lupa, (local_mouse[0] - 25, local_mouse[1] - 25))
 
