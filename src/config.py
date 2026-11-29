@@ -1,4 +1,4 @@
-# Configurações centrais do jogo (tela, objetos, painel, cores e caminhos).
+#Configurações centrais do jogo (tela, objetos, painel, cores e caminhos).
 
 # tela
 LARGURA_TELA = 960
@@ -11,14 +11,14 @@ TAMANHO_FONTE_TITULO = 48
 TAMANHO_FONTE_NOME = 30
 
 # objetos
-TEMPO_ESCANEAMENTO = 1.5
+TEMPO_ESCANEAMENTO = 2
 LADO_PARTICIPANTE = 100
 
 # barra de nfluencia
 BARRA_MAXIMO = 100
-ATRASO_BARRA = (3.0, 6.0)
-AUMENTO_ESCANEAMENTO = 20
-AUMENTO_MENSAGEM_IA = 20
+ATRASO_BARRA = (7.0, 10.0)
+AUMENTO_ESCANEAMENTO = 12
+AUMENTO_MENSAGEM_IA = 16
 # visual barra 
 BARRA_X = 260
 BARRA_Y = 50
@@ -29,9 +29,9 @@ COR_FUNDO_BARRA = (60, 60, 80)
 
 # dialogo
 CAMINHO_DIALOGOS = "data/dialogos.json"
-ATRASO_HUMANO = (3, 6)     
-ATRASO_IA = (0.5, 3)         
-DURACAO_BALAO = 6          
+ATRASO_HUMANO = (3.5, 7.0)     
+ATRASO_IA = (2, 4.5)         
+DURACAO_BALAO = 7          
 LARGURA_BALAO = 185 
 LARGURA_ASSUNTO = 150       
 
@@ -43,6 +43,7 @@ TAMANHO_FONTE_PISTA = 25
 ESPACO_LINHA = 24
 INDENTACAO_PISTA = 25
 MARGEM_ESQUERDA = 15
+ESPACO_ENTRE_PARTICIPANTES = 10
 
 # pistas
 PISTAS_IA = [
