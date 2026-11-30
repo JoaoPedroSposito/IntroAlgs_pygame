@@ -41,9 +41,8 @@ PAINEL_LARGURA = LARGURA_TELA - PAINEL_X
 COR_PAINEL = (19, 34, 62)
 TAMANHO_FONTE_PISTA = 25
 ESPACO_LINHA = 24
-INDENTACAO_PISTA = 25
 MARGEM_ESQUERDA = 15
-ESPACO_ENTRE_PARTICIPANTES = 10
+
 
 # pistas
 PISTAS_IA = [
@@ -70,12 +69,8 @@ PISTAS_NEUTRAS = [
     "Fala de estudo e de trabalho.",
 ]
 
-# balão de fala
-COR_BALAO = (255, 255, 255)
-COR_BORDA_BALAO = (212, 212, 212)    
-COR_TEXTO_BALAO = (255,255,255)
-ESPESSURA_BORDA_BALAO = 2
-RAIO_CANTO_BALAO = 10                  
+# balão de fala   
+COR_TEXTO_BALAO = (255,255,255)                
 MARGEM_X_BALAO = 8                     
 MARGEM_Y_BALAO = 6                     
 DISTANCIA_BALAO = 10                 
