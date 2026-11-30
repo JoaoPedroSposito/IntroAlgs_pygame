@@ -58,7 +58,7 @@ def executar_jogo():
     Abre a janela e roda o jogo até o jogador fechar.
 
     Informações relevantes:
-        Tem dois estados: "menu" (tela inicial) e "jogando"
+        quatro estados: "menu", "jogando", "vitoria" e "derrota"
         Em cada volta do while (um frame) o jogo faz sempre 3 coisas:
         1) lê os eventos (teclado, fechar a janela)
         2) atualiza o que mudou (lupa, pistas)
@@ -94,10 +94,11 @@ def executar_jogo():
     instrucao_menu = fonte_instrucao.render("Pressione Enter Para Jogar", True, (195, 215, 230))
     pos_titulo = titulo_menu.get_rect(center=(LARGURA_TELA // 2, 220))
     pos_instrucao = instrucao_menu.get_rect(center=(LARGURA_TELA // 2, 275))
-    """João: criação dos balõezinhos de diálogo"""
+    # balões de fala (imagem do João)
     balao_fala = pygame.image.load("assets/imagens/sprite_balaozinho_de_fala.png").convert_alpha()
-    balao_esquerda = balao_fala.subsurface((110,138,1122,428))
-    balao_direita = pygame.transform.flip(balao_esquerda,True,False)
+    balao_esquerda = balao_fala.subsurface((110,138,1122,428))  # recorta só o balão da imagem, sem a margem em volta
+    # a ponta da arte aponta para a esquerda; espelha para a coluna da direita
+    balao_direita = pygame.transform.flip(balao_esquerda,True,False)  
 
     fundo_menu = pygame.image.load("assets/imagens/menu.png").convert()
     fundo_menu = pygame.transform.scale(fundo_menu, tela.get_size())
@@ -119,7 +120,7 @@ def executar_jogo():
         Participante("Tiago", 600, 460, (230,  110, 170)),            
     ] 
 
-    posicoes_x = [81,750,1417,2084]
+    posicoes_x = [81,750,1417,2084]   # onde cada rosto começa na folha de sprites (X de cada um; Y e tamanho são comuns)
     topo_rosto = 434
     lado_recorte = 598
     for i,participante in enumerate(participantes):
@@ -179,7 +180,7 @@ def executar_jogo():
                             else:
                                 suspeito = participante
 
-        pygame.mouse.set_visible(estado != "jogando")
+        pygame.mouse.set_visible(estado != "jogando")  # na partida o cursor some, porque a lupa faz esse papel
         # posição atual do mouse: (x, y) 
         # lembrem de usar a variavel e n get_pos() toda hora
         local_mouse = pygame.mouse.get_pos()  
@@ -194,7 +195,7 @@ def executar_jogo():
         if estado == "menu":
             tela.blit(fundo_menu, (0, 0))
             tela.blit(titulo_menu, pos_titulo)
-            if pygame.time.get_ticks() % 1000 < 700:
+            if pygame.time.get_ticks() % 1000 < 700:  # pisca: aparece 700 ms a cada 1000
                 tela.blit(instrucao_menu, pos_instrucao)
     
             # uma Lupa nova a cada frame no menu: zera o escaneamento ao voltar
@@ -210,11 +211,11 @@ def executar_jogo():
                     retangulo = surface.get_rect(center=(participante.rect.centerx, participante.rect.bottom + 20))
                     tela.blit(surface, retangulo)
                 if participante.esta_sob(local_mouse):
-                    # inflate(12, 12) devolve uma cópia do quadrado 12 pixels
+                    # inflate(5, 5) devolve uma cópia do quadrado 12 pixels
                     # maior (6 de cada lado); o 3 é a espessura da linha
                     pygame.draw.rect(tela, BRANCO, participante.rect.inflate(10, 10), 3)    
                     sob_lupa = participante
-            pontos_possiveis = calcular_pontos(barra.valor_atual, True)
+            pontos_possiveis = calcular_pontos(barra.valor_atual, True)   # quanto o jogador ganharia se acusasse a IA agora (True = acertou)
             pontuacao = fonte_titulo.render("Pontos: " + str(pontos_possiveis), True, BRANCO)
             retangulo = pontuacao.get_rect(topright=(910, 40))
             tela.blit(pontuacao, retangulo)
@@ -223,10 +224,11 @@ def executar_jogo():
             if lupa.atualizar(sob_lupa, tempo_decorrido):
                 if lupa.escaneando.revelar_pista():
                     barra.subir_escaneamento(AUMENTO_ESCANEAMENTO)
-            """mostra a progressão de identificação de pista."""
-            if sob_lupa is not None and sob_lupa.pistas_disponiveis:
+
+            # mostra a progressão da identificação da pista
+            if sob_lupa is not None and sob_lupa.pistas_disponiveis:  # só mostra a barra se ainda há pista para revelar
                 retrato = sob_lupa.rect
-                progresso = lupa.progresso / lupa.tempo_escaneamento
+                progresso = lupa.progresso / lupa.tempo_escaneamento  # fração do escaneamento já feita (0 a 1)
                 largura_cheia = int(retrato.width*progresso)
                 trilho = pygame.Rect(retrato.left, retrato.bottom + 5, retrato.width, 4)
                 pygame.draw.rect(tela,(55,84,110),trilho)
@@ -297,6 +299,7 @@ def executar_jogo():
             texto = fonte_nome.render("INFLUÊNCIA DA IA: " + str(int(barra.valor_atual)) + "%", True, BRANCO)
             tela.blit(texto, (BARRA_X, BARRA_Y - 28))
 
+            # \u00a0 é um espaço que não quebra linha: mantém o "de" colado na palavra seguinte
             texto_assunto = ("Assunto: " + dialogo.assunto).replace(" de ", " de\u00a0")
             linhas_assunto = quebrar_texto(texto_assunto, fonte_nome, LARGURA_ASSUNTO)
             assunto_eixo_y = 20
@@ -308,10 +311,12 @@ def executar_jogo():
             for participante in participantes:
                 if participante.tempo_balao > 0:
                     participante.tempo_balao -= tempo_decorrido
+                    # espaço da ponta do balão, onde o texto não pode ficar
                     margem_ponta = 16
                     largura_texto = LARGURA_BALAO -2 *MARGEM_X_BALAO - margem_ponta
                     linhas = quebrar_texto(participante.mensagem_atual, fonte_pista, largura_texto)
                     altura = len(linhas)*ESPACO_LINHA + 2* MARGEM_Y_BALAO
+                    # coluna da esquerda: balão abre para a direita; coluna da direita: abre para a esquerda
                     if participante.rect.centerx < LARGURA_TELA//2:
                         sprite_balao = balao_esquerda
                         balao_x = participante.rect.right + DISTANCIA_BALAO
@@ -321,8 +326,9 @@ def executar_jogo():
                         balao_x = participante.rect.left - DISTANCIA_BALAO - LARGURA_BALAO
                         texto_x = balao_x + MARGEM_X_BALAO
                     balao_y = participante.rect.top
-                    imagem_balao = pygame.transform.scale(sprite_balao,(LARGURA_BALAO,altura))
-                    tela.blit(imagem_balao,(balao_x,balao_y))
+                     # estica o balão para a altura exata das linhas 
+                    imagem_balao = pygame.transform.scale(sprite_balao,(LARGURA_BALAO,altura))   
+                    tela.blit(imagem_balao,(balao_x,balao_y)) 
                     texto_y = balao_y + MARGEM_Y_BALAO 
                     for linha in linhas:
                         surface = fonte_pista.render(linha, True, COR_TEXTO_BALAO)
