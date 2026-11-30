@@ -66,7 +66,7 @@ PISTAS_HUMANO = [
 ]
 PISTAS_NEUTRAS = [
     "Participa da conversa do começo ao fim.",
-    "Escreve mensagens de tamanho médio.",
+    "Já conversou com a turma em outros grupos.",
     "Fala de estudo e de trabalho.",
 ]
 
