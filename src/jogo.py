@@ -35,6 +35,8 @@ from src.config import (
     MARGEM_X_BALAO,
     MARGEM_Y_BALAO,
     DISTANCIA_BALAO,
+    TAMANHO_FONTE_BALAO,
+    ESPACO_LINHA_BALAO,
     CAMINHO_SPRITES,
     CAMINHO_MUSICA,
     VOLUME_MUSICA,
@@ -86,6 +88,7 @@ def executar_jogo():
     fonte_titulo = pygame.font.Font(None, TAMANHO_FONTE_TITULO)
     fonte_nome = pygame.font.Font(None, TAMANHO_FONTE_NOME)
     fonte_pista = pygame.font.Font(None, TAMANHO_FONTE_PISTA)
+    fonte_balao = pygame.font.Font(None, TAMANHO_FONTE_BALAO)
     fonte_menu = pygame.font.SysFont("consolas", 64, bold=True)
     fonte_end = pygame.font.SysFont("consolas", 50, bold=True)
     fonte_instrucao = pygame.font.SysFont("consolas", 22)
@@ -211,7 +214,7 @@ def executar_jogo():
                     retangulo = surface.get_rect(center=(participante.rect.centerx, participante.rect.bottom + 20))
                     tela.blit(surface, retangulo)
                 if participante.esta_sob(local_mouse):
-                    # inflate(5, 5) devolve uma cópia do quadrado 12 pixels
+                    # inflate(10, 10) devolve uma cópia do quadrado 10 pixels maior (5 de cada lado)
                     # maior (6 de cada lado); o 3 é a espessura da linha
                     pygame.draw.rect(tela, BRANCO, participante.rect.inflate(10, 10), 3)    
                     sob_lupa = participante
@@ -308,14 +311,15 @@ def executar_jogo():
                 tela.blit(surface, (20, assunto_eixo_y))
                 assunto_eixo_y += ESPACO_LINHA
 
+            # Balões
             for participante in participantes:
                 if participante.tempo_balao > 0:
                     participante.tempo_balao -= tempo_decorrido
                     # espaço da ponta do balão, onde o texto não pode ficar
                     margem_ponta = 16
                     largura_texto = LARGURA_BALAO -2 *MARGEM_X_BALAO - margem_ponta
-                    linhas = quebrar_texto(participante.mensagem_atual, fonte_pista, largura_texto)
-                    altura = len(linhas)*ESPACO_LINHA + 2* MARGEM_Y_BALAO
+                    linhas = quebrar_texto(participante.mensagem_atual, fonte_balao, largura_texto)
+                    altura = len(linhas)*ESPACO_LINHA_BALAO + 2* MARGEM_Y_BALAO
                     # coluna da esquerda: balão abre para a direita; coluna da direita: abre para a esquerda
                     if participante.rect.centerx < LARGURA_TELA//2:
                         sprite_balao = balao_esquerda
@@ -331,9 +335,9 @@ def executar_jogo():
                     tela.blit(imagem_balao,(balao_x,balao_y)) 
                     texto_y = balao_y + MARGEM_Y_BALAO 
                     for linha in linhas:
-                        surface = fonte_pista.render(linha, True, COR_TEXTO_BALAO)
+                        surface = fonte_balao.render(linha, True, COR_TEXTO_BALAO)
                         tela.blit(surface,(texto_x,texto_y))
-                        texto_y += ESPACO_LINHA
+                        texto_y += ESPACO_LINHA_BALAO
                 
 
             #Lupa

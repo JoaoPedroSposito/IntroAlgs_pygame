@@ -1,4 +1,4 @@
-#Configurações centrais do jogo (tela, objetos, painel, cores e caminhos).
+# Configurações centrais do jogo (tela, objetos, painel, cores e caminhos).
 
 # tela
 LARGURA_TELA = 960
@@ -10,13 +10,13 @@ TITULO_JOGO = "Quem é a IA?"
 TAMANHO_FONTE_TITULO = 48
 TAMANHO_FONTE_NOME = 30
 
-# objetos
+# lupa e participantes
 TEMPO_ESCANEAMENTO = 2
 LADO_PARTICIPANTE = 100
 
 # barra de influencia
 BARRA_MAXIMO = 100
-ATRASO_BARRA = (7.0, 10.0)
+ATRASO_BARRA = (8.0, 11.0)
 AUMENTO_ESCANEAMENTO = 12
 AUMENTO_MENSAGEM_IA = 16
 # visual barra 
@@ -29,8 +29,8 @@ COR_FUNDO_BARRA = (60, 60, 80)
 
 # dialogo
 CAMINHO_DIALOGOS = "data/dialogos.json"
-ATRASO_HUMANO = (3.5, 7.0)     
-ATRASO_IA = (2, 4.5)         
+ATRASO_HUMANO = (3.0, 6.0)     
+ATRASO_IA = (1.5, 4.0)         
 DURACAO_BALAO = 7          
 LARGURA_BALAO = 185 
 LARGURA_ASSUNTO = 220      
@@ -42,7 +42,6 @@ COR_PAINEL = (19, 34, 62)
 TAMANHO_FONTE_PISTA = 25
 ESPACO_LINHA = 24
 MARGEM_ESQUERDA = 15
-
 
 # pistas
 PISTAS_IA = [
@@ -73,7 +72,9 @@ PISTAS_NEUTRAS = [
 COR_TEXTO_BALAO = (255,255,255)                
 MARGEM_X_BALAO = 8                     
 MARGEM_Y_BALAO = 6                     
-DISTANCIA_BALAO = 10                 
+DISTANCIA_BALAO = 10    
+TAMANHO_FONTE_BALAO = 24
+ESPACO_LINHA_BALAO = 21             
 
 # cores
 BRANCO = (255, 255, 255)
