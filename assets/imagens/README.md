@@ -17,12 +17,10 @@ Esta pasta reúne os fundos de tela, os retratos dos quatro participantes, as du
 
 O jogo recorta cada rosto da folha `spritesheet.bmp` e o exibe em 100 × 100 pixels. As coordenadas X e Y indicam onde começa cada recorte, contando a partir do canto superior esquerdo da folha.
 
-| Participante | X | Y | Tamanho do recorte |
-| --- | ---: | ---: | --- |
-| João | 76 | 57 | 258 × 258 px |
-| Paulo | 388 | 57 | 258 × 258 px |
-| Saul | 699 | 57 | 258 × 258 px |
-| Tiago | 1011 | 57 | 258 × 258 px |
+| João | 81 | 434 | 598 × 598 px |
+| Paulo | 750 | 434 | 598 × 598 px |
+| Saul | 1417 | 434 | 598 × 598 px |
+| Tiago | 2084 | 434 | 598 × 598 px |
 
 ## Como substituir as imagens
 

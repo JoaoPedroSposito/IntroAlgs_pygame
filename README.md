@@ -93,7 +93,7 @@ python -m pytest
 
 ### Imagens
  
-- Sprites dos participantes, fundo do menu, tela final e lupa: geradas com o Gemini (Google), por João e Paulo.
+- Sprites dos participantes, fundo do menu, tela final, lupa e balão de fala: geradas com o Gemini (Google), por João e Paulo.
 
 ### Fontes
  
