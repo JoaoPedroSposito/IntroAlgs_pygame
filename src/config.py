@@ -14,7 +14,7 @@ TAMANHO_FONTE_NOME = 30
 TEMPO_ESCANEAMENTO = 2
 LADO_PARTICIPANTE = 100
 
-# barra de nfluencia
+# barra de influencia
 BARRA_MAXIMO = 100
 ATRASO_BARRA = (7.0, 10.0)
 AUMENTO_ESCANEAMENTO = 12
@@ -33,8 +33,7 @@ ATRASO_HUMANO = (3.5, 7.0)
 ATRASO_IA = (2, 4.5)         
 DURACAO_BALAO = 7          
 LARGURA_BALAO = 185 
-
-LARGURA_ASSUNTO = 170       
+LARGURA_ASSUNTO = 220      
 
 # painel de pistas
 PAINEL_X = 700
