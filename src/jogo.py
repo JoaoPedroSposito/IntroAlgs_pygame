@@ -31,6 +31,7 @@ from src.config import (
     TAMANHO_FONTE_PISTA,
     ESPACO_LINHA,
     INDENTACAO_PISTA,
+    ESPACO_ENTRE_PARTICIPANTES,
     MARGEM_ESQUERDA,
     COR_BALAO,
     COR_BORDA_BALAO,
@@ -247,7 +248,7 @@ def executar_jogo():
             pygame.draw.rect(tela, COR_PAINEL, (PAINEL_X, 100, PAINEL_LARGURA, ALTURA_TELA))
             # linha_y é a posição vertical da linha que vai ser escrita; desce a
             # cada linha escrita, como a caneta descendo no caderno
-            linha_eixo_y = 120
+            linha_eixo_y = 108
             for participante in participantes:
                 surface = fonte_nome.render(participante.nome, True, BRANCO)
                 tela.blit(surface, (PAINEL_X + MARGEM_ESQUERDA, linha_eixo_y))
@@ -257,8 +258,8 @@ def executar_jogo():
                         surface = fonte_pista.render(linha, True, CINZA)
                         tela.blit(surface, (PAINEL_X + INDENTACAO_PISTA, linha_eixo_y))
                         linha_eixo_y += ESPACO_LINHA
-                # linha em branco entre um participante e o próximo
-                linha_eixo_y += ESPACO_LINHA
+                # espaço entre um participante e o próximo
+                linha_eixo_y += ESPACO_ENTRE_PARTICIPANTES
 
             # barra de influência
             pygame.draw.rect(tela, COR_FUNDO_BARRA, (BARRA_X, BARRA_Y, BARRA_LARGURA, BARRA_ALTURA))

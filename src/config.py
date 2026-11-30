@@ -33,7 +33,8 @@ ATRASO_HUMANO = (3.5, 7.0)
 ATRASO_IA = (2, 4.5)         
 DURACAO_BALAO = 7          
 LARGURA_BALAO = 185 
-LARGURA_ASSUNTO = 150       
+
+LARGURA_ASSUNTO = 170       
 
 # painel de pistas
 PAINEL_X = 700
@@ -66,7 +67,7 @@ PISTAS_HUMANO = [
 ]
 PISTAS_NEUTRAS = [
     "Participa da conversa do começo ao fim.",
-    "Escreve mensagens de tamanho médio.",
+    "Já conversou com a turma em outros grupos.",
     "Fala de estudo e de trabalho.",
 ]
 
