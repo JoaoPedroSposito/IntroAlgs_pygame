@@ -2,92 +2,76 @@
 
 ## 1. Nome provisório do jogo
 
-**Nome:**
-
 Quem é a IA?
 
 ## 2. Integrantes do grupo
 
-- Nome 1: João Pedro Spósito Pereira Cézar
-- Nome 2: Paulo Henrique Pereira De Souza 
-- Nome 3: Saul de Castro Macedo
-- Nome 4: Tiago Belico de Oliveira e Silva
+- João Pedro Spósito Pereira Cézar
+- Paulo Henrique Pereira De Souza 
+- Saul de Castro Macedo
+
 
 ## 3. Tema escolhido
 
-**Tema:**
+IA no Cotidiano e Uso Responsável, com o recorte "Conteúdos reais e artificiais".
 
-Conteúdos reais e artificiais: reconhecimento de sinais de textos gerados por IA e análise crítica dos resultados.
-
-**Como esse tema se relaciona com o jogo?**
-
-O objetivo do jogo é descobrir qual participante de um chat simulado é uma IA, interpretando sinais como tempo de resposta, texto genérico, ausência de experiência pessoal e padrões repetitivos. Como alguns humanos escrevem de forma formal e geram falsos suspeitos, nenhuma pista sozinha prova nada, e o jogador precisa cruzar informações. Acusar sem evidências suficientes gera penalidades, o que reforça a análise crítica e mostra que detectores e aparências também erram.
+ O jogo é sobre a dificuldade de separar o que foi escrito por uma pessoa do que foi gerado por uma IA. O jogador observa uma conversa de grupo em que um dos quatro participantes é uma IA e precisa decidir com base em pistas que não são provas. O tema aparece nas regras: escanear custa influência, e acusar errado é derrota. No fim, uma reflexão liga o resultado a uma ideia de uso responsável de IA.
 
 ## 4. Tipo de jogo
 
-**Tipo escolhido:**
-
-Jogo de investigação e dedução em tempo real, com simulação básica de um chat. O jogador investiga participantes com uma lupa e age sob pressão de tempo.
+Jogo jogo de raciocínio, dedução (investigação), com leitura de diálogos, pistas e tempo.
 
 ## 5. Descrição geral do jogo
 
-**Descrição:**
-
-A tela mostra uma sala de chat com vários participantes (círculos com nome) soltando mensagens em balões. Um deles, sorteado a cada rodada, é uma IA disfarçada. O jogador controla uma lupa com o mouse: ao ficar sobre um participante por cerca de 1,5 s, a lupa escaneia e revela uma pista, que fica registrada em um bloco de notas lateral. Uma barra de “Influência da IA” sobe a cada mensagem da IA, e o jogador precisa identificá-la antes que a barra encha. Os desafios são o tempo limitado, a impossibilidade de investigar todos a tempo, os humanos “robóticos” que parecem IA e a IA que fica mais convincente a cada rodada.
+Na tela aparecem quatro participantes de um chat de grupo, cada um com avatar e balão de fala. Eles conversam sobre um assunto sorteado (um entre três diálogos). O jogador usa o mouse como lupa: ao colocar a lupa sobre um participante por alguns segundos, o painel lateral direito revela pistas sobre ele. Uma barra de influência no topo mostra o quanto a IA já dominou a conversa. O desafio é descobrir quem é a IA sem escanear demais e sem ser enganado por pistas ambíguas.
+ 
 
 ## 6. Objetivo do jogador
 
-**Objetivo:**
-
-Identificar a IA em cada rodada antes que sua influência chegue ao máximo, completando todas as rodadas com a maior pontuação possível.
+Identificar e acusar a IA antes que a barra de influência encha, e fazendo a maior pontuação que puder.
 
 ## 7. Regras principais
 
-- Regra 1: O jogador começa com 3 vidas e, a cada rodada, há exatamente uma IA entre os participantes, sorteada aleatoriamente.
-- Regra 2: Manter a lupa sobre um participante por cerca de 1,5 s revela uma pista; as pistas ficam salvas no bloco de notas.
-- Regra 3: A barra de Influência da IA sobe a cada mensagem da IA; se encher, o jogador perde 1 vida e a rodada recomeça com uma nova IA.
-- Regra 4: Acusar corretamente soma pontos (com bônus por tempo restante e por poucas pistas usadas).
-- Regra 5: Acusar um humano retira uma vida, aumenta a influência da IA e deixa o participante inocente “mudo”, sem fornecer novas pistas.
+- Regra 1: um dos quatro participantes é a IA (sempre no papel A ou B do diálogo) e os outros três são pessoas.
+- Regra 2: escanear um participante revela pistas e faz a barra de influência subir imediatamente.
+- Regra 3: cada mensagem da IA também faz a barra subir, depois de um atraso (entre 7 e 10).
+- Regra 4: clique esquerdo marca um suspeito e a tecla ESPAÇO acusa o marcado.
+- Regra 5: a pontuação vale `int((100 - barra) * 10)` na vitória e 0 na derrota.
 
 ## 8. Condição de vitória
 
 **Condição de vitória:**
 
-Completar todas as rodadas (8 na versão completa e 3 na versão mínima) com pelo menos 1 vida restante.
+Acusar a IA.
 
 ## 9. Condição de derrota ou encerramento
 
-**Condição de derrota ou encerramento:**
-
-A partida termina em derrota quando as vidas chegam a zero. Quando a barra de Influência da IA enche, o jogador perde uma vida e a rodada recomeça com uma nova IA. Ao final (vitória ou derrota), é exibida uma tela com a pontuação, a posição no ranking e uma dica sobre o uso responsável de IA.
-
+Acusar uma pessoa, ou deixar a barra de influência chegar ao máximo.
+ 
 ## 10. Elementos previstos no jogo
 
-- **Personagem ou elemento principal:** A lupa controlada pelo mouse, que escaneia os participantes e revela pistas.
-- **Obstáculos ou desafios:** Tempo limitado, barra de influência da IA, humanos de escrita formal que geram falsos suspeitos e IA que se torna mais convincente nas rodadas finais.
-- **Itens ou objetos de interação (se houver):** Participantes do chat, balões de mensagem, bloco de notas com pistas, marcação de suspeito (bandeira vermelha) e power-ups opcionais (lupa rápida e congelar influência).
-- **Pontuação, vidas, tempo ou progresso:** Pontuação, 3 vidas, barra de influência da IA, tempo da rodada, indicador de rodada (ex.: 4/8) e ranking salvo em arquivo.
+- **Personagem e elemento principal:** a lupa (mouse) e os quatro participantes do chat.
+- **Obstáculos ou desafios:** pistas ambíguas, mensagens que enganam e a barra de influência que sobe.
+- **Itens ou objetos de interação:** balões de fala, painel de pistas e marcação de suspeito.
+- **Pontuação, vidas, tempo ou progresso:** barra de influência, pontuação final, tempo da barra e reflexão ao terminar a partida.
 
 ## 11. Controles previstos
 
-**Controles:**
-
-Mouse: move a lupa. Manter a lupa parada sobre um participante: escaneia e revela pistas. Clique esquerdo: marca um participante como suspeito. Clique direito ou ESPAÇO: confirma a acusação. ESC: pausa ou volta ao menu.
+ENTER inicia no menu, mouse sobre o participante escaneia, clique esquerdo marca suspeito, ESPAÇO acusa e ESC volta ao menu.
 
 ## 12. Principais dificuldades esperadas
 
-- Dificuldade 1: Controlar o tempo do escaneamento e da barra de influência de forma independente da taxa de quadros (uso de delta time).
-- Dificuldade 2: Montar rodadas aleatórias equilibradas, garantindo sempre uma única IA e pistas que não revelem a resposta de forma óbvia.
-- Dificuldade 3: Escrever conteúdo suficiente (mensagens e pistas) e organizar o trabalho em equipe e o uso do GitHub, separando lógica testável do código de interface.
+- Dificuldade 1: sincronizar as mensagens com atrasos aleatórios e os balões na tela.
+- Dificuldade 2: balancear a dificuldade (custo do escaneamento, aumento da barra e ambiguidade das pistas).
+- Dificuldade 3: trabalhar em grupo no Git, com merges e conflitos entre as branches de cada integrante. 
+- Dificuldade 4: Não era esperada, a contruibuição igualitária dos integrantes no repositório 
 
 ## 13. Escopo mínimo para a entrega final
 
-**Escopo mínimo:**
-
-Uma tela com 4 participantes por rodada e uma lupa controlada pelo mouse, com escaneamento por tempo de permanência que revela pistas. Três rodadas sorteadas a partir de um arquivo JSON (uma única IA por rodada), acusação com clique, 3 vidas, pontuação, barra de influência da IA, condições de vitória e derrota, tela final com a pontuação, a posição no ranking e uma dica fixa sobre o uso responsável de IA, e ranking simples em arquivo de texto. Testes das funções de lógica (acusação, pontuação, influência e montagem da rodada).
+ Menu, quatro participantes com balões de fala, sorteio da IA, lupa com escaneamento, painel de pistas, marcar e acusar, barra de influência, tela de vitória e derrota com pontuação e reflexão final, 3 diálogos, testes com pytest e README completo.
 
 ## 14. Possíveis melhorias, caso haja tempo
 
-- Melhoria 1: Aumentar para 8 participantes por rodada, com humanos “robóticos” para criar falsos suspeitos.
-- Melhoria 2: Power-ups (lupa rápida e congelar influência) e combo de acertos seguidos.
-- Melhoria 3: Efeitos visuais e sonoros, menu inicial e tela final com resumo educativo dos erros do jogador.
+- Melhoria 1: reflexões ligadas às características de fala da pessoa acusada.
+- Melhoria 2: pistas específicas por papel do diálogo, definidas no JSON.
+- Melhoria 3: mais diálogos e assuntos, e ranking de pontuação.
