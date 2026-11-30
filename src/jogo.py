@@ -100,6 +100,10 @@ def executar_jogo():
     instrucao_menu = fonte_instrucao.render("Pressione Enter Para Jogar", True, (195, 215, 230))
     pos_titulo = titulo_menu.get_rect(center=(LARGURA_TELA // 2, 220))
     pos_instrucao = instrucao_menu.get_rect(center=(LARGURA_TELA // 2, 275))
+    """João: criação dos balõezinhos de diálogo"""
+    balao_fala = pygame.image.load("assets/imagens/sprite_balaozinho_de_fala.png").convert_alpha()
+    balao_esquerda = balao_fala.subsurface((110,138,1122,428))
+    balao_direita = pygame.transform.flip(balao_esquerda,True,False)
 
     fundo_menu = pygame.image.load("assets/imagens/menu.png").convert()
     fundo_menu = pygame.transform.scale(fundo_menu, tela.get_size())
@@ -121,9 +125,11 @@ def executar_jogo():
         Participante("Tiago", 600, 460, (230,  110, 170)),            
     ] 
 
-    posicoes_x = [76, 388, 699, 1011]
-    for i in range(len(participantes)):
-        participantes[i].imagem = pegar_sprite(CAMINHO_SPRITES, posicoes_x[i], 57, 258, 258, LADO_PARTICIPANTE / 258)
+    posicoes_x = [81,750,1417,2084]
+    topo_rosto = 434
+    lado_recorte = 598
+    for i,participante in enumerate(participantes):
+        participante.imagem = pegar_sprite(CAMINHO_SPRITES,posicoes_x[i],topo_rosto,lado_recorte,lado_recorte,LADO_PARTICIPANTE/lado_recorte)
 
     estado = "menu"
     suspeito = None
@@ -222,8 +228,17 @@ def executar_jogo():
             # aí a pista do participante escaneado é revelada
             if lupa.atualizar(sob_lupa, tempo_decorrido):
                 if lupa.escaneando.revelar_pista():
-                   barra.subir_escaneamento(AUMENTO_ESCANEAMENTO)
-
+                    barra.subir_escaneamento(AUMENTO_ESCANEAMENTO)
+            """mostra a progressão de identificação de pista."""
+            if sob_lupa is not None and sob_lupa.pistas_disponiveis:
+                retrato = sob_lupa.rect
+                progresso = lupa.progresso / lupa.tempo_escaneamento
+                largura_cheia = int(retrato.width*progresso)
+                trilho = pygame.Rect(retrato.left, retrato.bottom + 5, retrato.width, 4)
+                pygame.draw.rect(tela,(55,84,110),trilho)
+                if largura_cheia > 0:
+                    preenchimento = (trilho.x,trilho.y, largura_cheia,trilho.height)
+                    pygame.draw.rect(tela,(99,235,255), preenchimento)
             barra.atualizar(tempo_decorrido)
 
             fala = dialogo.atualizar(tempo_decorrido)
@@ -240,22 +255,46 @@ def executar_jogo():
                 reflexao = escolher_reflexao("barra_cheia")
                 if som_derrota is not None:
                     som_derrota.play()
-            # painel de Pistas 
-            pygame.draw.rect(tela, COR_PAINEL, (PAINEL_X, 100, PAINEL_LARGURA, ALTURA_TELA))
-            # linha_y é a posição vertical da linha que vai ser escrita; desce a
-            # cada linha escrita, como a caneta descendo no caderno
-            linha_eixo_y = 108
+                        # Painel de pistas
+            painel = pygame.Rect(PAINEL_X, 100, PAINEL_LARGURA, ALTURA_TELA - 100)
+            cor_borda = (55, 84, 110)
+            cor_ciano = (99, 235, 255)
+
+            pygame.draw.rect(tela, COR_PAINEL, painel)
+            pygame.draw.rect(tela, cor_borda, painel, 1)
+
+            texto_x = painel.left + MARGEM_ESQUERDA
+            largura_util = painel.width - 2 * MARGEM_ESQUERDA
+            titulo = fonte_nome.render("Pistas coletadas", True, cor_ciano)
+            tela.blit(titulo, (texto_x, painel.top + 12))
+
+            linha_y = painel.top + 52
+            painel_vazio = True
+
             for participante in participantes:
-                surface = fonte_nome.render(participante.nome, True, BRANCO)
-                tela.blit(surface, (PAINEL_X + MARGEM_ESQUERDA, linha_eixo_y))
-                linha_eixo_y += ESPACO_LINHA
-                for pista in participante.pistas_reveladas:
-                    for linha in quebrar_texto("- " + pista, fonte_pista, PAINEL_LARGURA - INDENTACAO_PISTA - 10):
-                        surface = fonte_pista.render(linha, True, CINZA)
-                        tela.blit(surface, (PAINEL_X + INDENTACAO_PISTA, linha_eixo_y))
-                        linha_eixo_y += ESPACO_LINHA
-                # espaço entre um participante e o próximo
-                linha_eixo_y += ESPACO_ENTRE_PARTICIPANTES
+                if participante.pistas_reveladas:
+                    painel_vazio = False
+                    pygame.draw.line(tela, cor_borda,(texto_x, linha_y - 5),(texto_x + largura_util, linha_y - 5))
+
+                    nome = fonte_nome.render(participante.nome, True, BRANCO)
+                    tela.blit(nome, (texto_x, linha_y))
+                    linha_y += ESPACO_LINHA
+
+                    for pista in participante.pistas_reveladas:
+                        linhas = quebrar_texto("- " + pista, fonte_pista, largura_util)
+                        for linha in linhas:
+                            texto = fonte_pista.render(linha, True, CINZA)
+                            tela.blit(texto, (texto_x, linha_y))
+                            linha_y += ESPACO_LINHA
+
+                    linha_y += 10
+
+            if painel_vazio:
+                dica = "Mantenha a lupa sobre um participante para revelar uma pista."
+                for linha in quebrar_texto(dica, fonte_pista, largura_util):
+                    texto = fonte_pista.render(linha, True, CINZA)
+                    tela.blit(texto, (texto_x, linha_y))
+                    linha_y += ESPACO_LINHA
 
             # barra de influência
             pygame.draw.rect(tela, COR_FUNDO_BARRA, (BARRA_X, BARRA_Y, BARRA_LARGURA, BARRA_ALTURA))
@@ -264,7 +303,8 @@ def executar_jogo():
             texto = fonte_nome.render("INFLUÊNCIA DA IA: " + str(int(barra.valor_atual)) + "%", True, BRANCO)
             tela.blit(texto, (BARRA_X, BARRA_Y - 28))
 
-            linhas_assunto = quebrar_texto("Assunto: " + dialogo.assunto, fonte_pista, LARGURA_ASSUNTO)
+            texto_assunto = ("Assunto: " + dialogo.assunto).replace(" de ", " de\u00a0")
+            linhas_assunto = quebrar_texto(texto_assunto, fonte_nome, LARGURA_ASSUNTO)
             assunto_eixo_y = 20
             for linha in linhas_assunto:
                 surface = fonte_nome.render(linha, True, BRANCO)
@@ -274,25 +314,30 @@ def executar_jogo():
             for participante in participantes:
                 if participante.tempo_balao > 0:
                     participante.tempo_balao -= tempo_decorrido
-                    linhas = quebrar_texto(participante.mensagem_atual, fonte_pista, LARGURA_BALAO - 2 * MARGEM_X_BALAO)
-                    altura = len(linhas) * ESPACO_LINHA + 2 * MARGEM_Y_BALAO
-                    if participante.rect.centerx < LARGURA_TELA // 2:
-                        balao_x = participante.rect.right + DISTANCIA_BALAO                    # coluna da esquerda: abre para a direita
+                    margem_ponta = 16
+                    largura_texto = LARGURA_BALAO -2 *MARGEM_X_BALAO - margem_ponta
+                    linhas = quebrar_texto(participante.mensagem_atual, fonte_pista, largura_texto)
+                    altura = len(linhas)*ESPACO_LINHA + 2* MARGEM_Y_BALAO
+                    if participante.rect.centerx < LARGURA_TELA//2:
+                        sprite_balao = balao_esquerda
+                        balao_x = participante.rect.right + DISTANCIA_BALAO
+                        texto_x = balao_x + margem_ponta + MARGEM_X_BALAO
                     else:
-                        balao_x = participante.rect.left - DISTANCIA_BALAO - LARGURA_BALAO     # coluna da direita: abre para a esquerda
-
-                    balao = pygame.Rect(balao_x, participante.rect.top, LARGURA_BALAO, altura)
-                    pygame.draw.rect(tela, COR_BALAO, balao, border_radius=RAIO_CANTO_BALAO)
-                    pygame.draw.rect(tela, COR_BORDA_BALAO, balao, ESPESSURA_BORDA_BALAO, border_radius=RAIO_CANTO_BALAO)
-
-                    distancia_topo_balao = balao.top + MARGEM_Y_BALAO
+                        sprite_balao = balao_direita
+                        balao_x = participante.rect.left - DISTANCIA_BALAO - LARGURA_BALAO
+                        texto_x = balao_x + MARGEM_X_BALAO
+                    balao_y = participante.rect.top
+                    imagem_balao = pygame.transform.scale(sprite_balao,(LARGURA_BALAO,altura))
+                    tela.blit(imagem_balao,(balao_x,balao_y))
+                    texto_y = balao_y + MARGEM_Y_BALAO 
                     for linha in linhas:
                         surface = fonte_pista.render(linha, True, COR_TEXTO_BALAO)
-                        tela.blit(surface, (balao.left + MARGEM_X_BALAO, distancia_topo_balao))
-                        distancia_topo_balao += ESPACO_LINHA
+                        tela.blit(surface,(texto_x,texto_y))
+                        texto_y += ESPACO_LINHA
+                
 
             #Lupa
-             # desenhada por último para ficar por cima de tudo
+            # desenhada por último para ficar por cima de tudo
             imagem_lupa = lupa_ativa if sob_lupa is not None else lupa_normal
             tela.blit(imagem_lupa, (local_mouse[0] - 25, local_mouse[1] - 25))
 

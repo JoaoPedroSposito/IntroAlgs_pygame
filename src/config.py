@@ -14,7 +14,7 @@ TAMANHO_FONTE_NOME = 30
 TEMPO_ESCANEAMENTO = 2
 LADO_PARTICIPANTE = 100
 
-# barra de nfluencia
+# barra de influencia
 BARRA_MAXIMO = 100
 ATRASO_BARRA = (7.0, 10.0)
 AUMENTO_ESCANEAMENTO = 12
@@ -33,8 +33,7 @@ ATRASO_HUMANO = (3.5, 7.0)
 ATRASO_IA = (2, 4.5)         
 DURACAO_BALAO = 7          
 LARGURA_BALAO = 185 
-
-LARGURA_ASSUNTO = 170       
+LARGURA_ASSUNTO = 220      
 
 # painel de pistas
 PAINEL_X = 700
@@ -74,7 +73,7 @@ PISTAS_NEUTRAS = [
 # balão de fala
 COR_BALAO = (255, 255, 255)
 COR_BORDA_BALAO = (212, 212, 212)    
-COR_TEXTO_BALAO = (0, 0, 0)
+COR_TEXTO_BALAO = (255,255,255)
 ESPESSURA_BORDA_BALAO = 2
 RAIO_CANTO_BALAO = 10                  
 MARGEM_X_BALAO = 8                     
